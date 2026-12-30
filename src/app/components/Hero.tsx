@@ -10,28 +10,40 @@ export default function Hero() {
       <section
         id="top"
         aria-labelledby="hero-heading"
-        className="relative flex h-svh min-h-[600px] w-full flex-col justify-end overflow-hidden bg-[#1e4068]"
+        className="relative flex h-svh min-h-[600px] w-full flex-col justify-end overflow-hidden bg-[#1e4068] dark:bg-[#070d18]"
       >
-        {/* Layer 1: Full-bleed expanded 2x Retina landscape photograph */}
+        {/* Layer 1: Full-bleed expanded 2x Retina landscape photographs (day base + moonlit night dissolve) */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/hero-portrait.jpg"
           alt="Charles Nathaniel Togle, Software Engineer"
+          loading="eager"
+          decoding="async"
           fetchPriority="high"
-          className="absolute inset-0 z-0 h-full w-full object-cover object-[50%_20%] sm:object-[50%_22%] select-none"
+          className="hero-day-layer absolute inset-0 z-0 h-full w-full object-cover object-[50%_20%] sm:object-[50%_22%] select-none"
+        />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/hero-portrait-night.jpg?v=2"
+          alt=""
+          aria-hidden="true"
+          loading="eager"
+          decoding="async"
+          fetchPriority="high"
+          className="hero-night-layer absolute inset-0 z-0 h-full w-full object-cover object-[50%_20%] sm:object-[50%_22%] select-none"
         />
 
-        {/* Subtle upper sky veil so crisp white display typography reads over bright clouds */}
+        {/* Subtle upper sky veil so crisp white display typography reads over clouds and moonlit sky */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[50%] bg-gradient-to-b from-[#0b1f3b]/26 via-[#0b1f3b]/6 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[48%] bg-gradient-to-b from-[#0b1f3b]/26 via-[#0b1f3b]/6 to-transparent dark:from-[#040812]/36 dark:via-transparent"
         />
 
         {/* Layer 2: Colossal iOS Lock Screen depth headline tucked behind Charles's portrait */}
         <div className="pointer-events-none absolute inset-x-0 top-[max(4.25rem,14%)] z-20 flex justify-center px-2 sm:top-[max(4.5rem,17.5%)] lg:top-[max(4.5rem,17%)]">
           <h1
             id="hero-heading"
-            className="depth-display text-center text-white/[0.97] select-none sm:whitespace-nowrap"
+            className="depth-display text-center text-white/[0.97] dark:text-[#f5f5f7]/[0.95] select-none sm:whitespace-nowrap"
           >
             Software
             <br className="sm:hidden" /> Engineer
@@ -41,18 +53,30 @@ export default function Hero() {
         {/* Layer 2.5 (z-25): Realistic ambient schools of flying fish gliding over the sea behind Charles */}
         <FlyingFish />
 
-        {/* Layer 3: Pixel-exact foreground depth cutout of Charles placed in front of headline & flying fish */}
+        {/* Layer 3: Pixel-exact foreground depth cutouts of Charles placed in front of headline & flying fish */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/hero-portrait-fg.webp"
           alt=""
           aria-hidden="true"
+          loading="eager"
+          decoding="async"
           fetchPriority="high"
-          className="pointer-events-none absolute inset-0 z-30 h-full w-full object-cover object-[50%_20%] sm:object-[50%_22%] select-none"
+          className="hero-day-layer pointer-events-none absolute inset-0 z-30 h-full w-full object-cover object-[50%_20%] sm:object-[50%_22%] select-none"
+        />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/hero-portrait-night-fg.webp?v=2"
+          alt=""
+          aria-hidden="true"
+          loading="eager"
+          decoding="async"
+          fetchPriority="high"
+          className="hero-night-layer pointer-events-none absolute inset-0 z-30 h-full w-full object-cover object-[50%_20%] sm:object-[50%_22%] select-none"
         />
 
         {/* Layer 4: Minimal single-row bottom bar */}
-        <div className="relative z-40 w-full bg-gradient-to-t from-[#08111f]/78 via-[#08111f]/35 to-transparent pt-14 pb-6 sm:pb-7">
+        <div className="relative z-40 w-full bg-gradient-to-t from-[#08111f]/78 via-[#08111f]/35 to-transparent dark:from-[#060910]/86 dark:via-[#060910]/40 pt-14 pb-6 sm:pb-7">
           <div className="shell flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
             <p className="text-[0.98rem] text-white/90 sm:text-[1.05rem]">
               <strong className="font-semibold text-white">{profileMeta.fullName}</strong>
@@ -64,7 +88,7 @@ export default function Hero() {
               {email?.href ? (
                 <a
                   href={email.href}
-                  className="inline-flex min-h-10 items-center justify-center rounded-full bg-white px-4.5 py-2 text-[0.88rem] font-semibold tracking-[-0.01em] text-ink transition-colors hover:bg-white/90"
+                  className="inline-flex min-h-10 items-center justify-center rounded-full bg-white px-4.5 py-2 text-[0.88rem] font-semibold tracking-[-0.01em] text-[#1d1d1f] transition-colors hover:bg-white/90 dark:bg-[#f5f5f7] dark:text-[#0d0e11] dark:hover:bg-white"
                 >
                   {email.val}
                 </a>

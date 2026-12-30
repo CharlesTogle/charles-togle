@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { findContact, profileMeta } from "../data/about";
+import ThemeToggle from "./ThemeToggle";
 
 const navLinks = [
   { href: "/#experience", label: "Experience" },
@@ -25,7 +26,7 @@ export default function Nav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Transparent over the blue sky hero when at the top of the home page
+  // Transparent over the hero sky when at the top of the home page
   const overHero = pathname === "/" && !scrolled;
 
   return (
@@ -33,7 +34,7 @@ export default function Nav() {
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-200 ${
         overHero
           ? "border-b border-transparent bg-transparent"
-          : "border-b border-black/[0.08] bg-white/82 backdrop-blur-xl backdrop-saturate-150"
+          : "border-b border-hairline bg-[var(--nav-frosted)] backdrop-blur-xl backdrop-saturate-150"
       }`}
     >
       <div className="shell flex h-14 items-center justify-between gap-4">
@@ -69,18 +70,22 @@ export default function Nav() {
           ))}
         </nav>
 
-        {email ? (
-          <a
-            href={email}
-            className={`inline-flex min-h-11 shrink-0 items-center text-[0.875rem] font-semibold transition-colors ${
-              overHero
-                ? "text-white drop-shadow-[0_1px_6px_rgba(8,20,44,0.35)] hover:text-white/85"
-                : "text-accent hover:text-accent-hover"
-            }`}
-          >
-            Email me
-          </a>
-        ) : null}
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <ThemeToggle overHero={overHero} />
+
+          {email ? (
+            <a
+              href={email}
+              className={`inline-flex min-h-11 shrink-0 items-center text-[0.875rem] font-semibold transition-colors ${
+                overHero
+                  ? "text-white drop-shadow-[0_1px_6px_rgba(8,20,44,0.35)] hover:text-white/85"
+                  : "text-accent hover:text-accent-hover"
+              }`}
+            >
+              Email me
+            </a>
+          ) : null}
+        </div>
       </div>
 
       <nav
@@ -88,7 +93,7 @@ export default function Nav() {
         className={`shell flex items-center gap-5 overflow-x-auto text-[0.84rem] font-medium transition-colors md:hidden ${
           overHero
             ? "border-t border-white/15 text-white/92 drop-shadow-[0_1px_6px_rgba(8,20,44,0.35)]"
-            : "border-t border-black/[0.06] text-ink-secondary"
+            : "border-t border-hairline text-ink-secondary"
         }`}
       >
         {navLinks.map((link) => (

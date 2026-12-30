@@ -1,0 +1,5 @@
+{
+  "prompt": "Pixel-exact 2688x1512 moonlit foreground portrait alpha cutout WebP synced with public/hero-portrait-night.jpg (remacri-4x upscaled)",
+  "source": "public/hero-portrait-night.jpg + alpha matte from public/hero-portrait-fg.webp",
+  "createdAt": "2026-12-30T15:36:30Z"
+}

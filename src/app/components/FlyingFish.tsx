@@ -91,6 +91,15 @@ export default function FlyingFish() {
     let dpr = 1;
     let visible = true;
     let rafId = 0;
+    let isDark = document.documentElement.classList.contains("dark");
+
+    const themeObserver = new MutationObserver(() => {
+      isDark = document.documentElement.classList.contains("dark");
+    });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
 
     const fishes: FlyingFishEntity[] = [];
     const dolphins: DolphinEntity[] = [];
@@ -313,8 +322,10 @@ export default function FlyingFish() {
       // Water surface shadow beneath gliding fish
       if (alt > 2) {
         ctx.save();
-        const shadowAlpha = Math.max(0.06, 0.28 - alt / (220 * s));
-        ctx.fillStyle = `rgba(5, 18, 40, ${shadowAlpha.toFixed(3)})`;
+        const shadowAlpha = Math.max(0.06, (isDark ? 0.36 : 0.28) - alt / (220 * s));
+        ctx.fillStyle = isDark
+          ? `rgba(2, 6, 16, ${shadowAlpha.toFixed(3)})`
+          : `rgba(5, 18, 40, ${shadowAlpha.toFixed(3)})`;
         ctx.beginPath();
         ctx.ellipse(f.x, f.waterY + 1.5, 15 * s, 2.5 * s, 0, 0, Math.PI * 2);
         ctx.fill();
@@ -334,8 +345,13 @@ export default function FlyingFish() {
       ctx.save();
       ctx.rotate(-0.34 - wingFlutter);
       const farWing = ctx.createLinearGradient(0, 0, -15, -13);
-      farWing.addColorStop(0, "rgba(182, 218, 248, 0.64)");
-      farWing.addColorStop(1, "rgba(232, 246, 255, 0.14)");
+      if (isDark) {
+        farWing.addColorStop(0, "rgba(150, 188, 224, 0.52)");
+        farWing.addColorStop(1, "rgba(210, 232, 252, 0.1)");
+      } else {
+        farWing.addColorStop(0, "rgba(182, 218, 248, 0.64)");
+        farWing.addColorStop(1, "rgba(232, 246, 255, 0.14)");
+      }
       ctx.fillStyle = farWing;
       ctx.beginPath();
       ctx.moveTo(4, -1.6);
@@ -346,7 +362,7 @@ export default function FlyingFish() {
       ctx.restore();
 
       // Asymmetric forked caudal tail fin
-      ctx.fillStyle = "rgba(18, 52, 92, 0.9)";
+      ctx.fillStyle = isDark ? "rgba(10, 28, 54, 0.92)" : "rgba(18, 52, 92, 0.9)";
       ctx.beginPath();
       ctx.moveTo(-12.5, 0);
       ctx.lineTo(-20.5, -4.5);
@@ -355,12 +371,19 @@ export default function FlyingFish() {
       ctx.closePath();
       ctx.fill();
 
-      // Torpedo body: deep marine navy dorsal -> bright sunlit silver belly
+      // Torpedo body: marine navy dorsal -> sunlit/moonlit silver belly
       const bodyGrad = ctx.createLinearGradient(0, -4, 0, 4.2);
-      bodyGrad.addColorStop(0, "#0c2547");
-      bodyGrad.addColorStop(0.4, "#275b8f");
-      bodyGrad.addColorStop(0.68, "#dff0ff");
-      bodyGrad.addColorStop(1, "#ffffff");
+      if (isDark) {
+        bodyGrad.addColorStop(0, "#071428");
+        bodyGrad.addColorStop(0.42, "#193b63");
+        bodyGrad.addColorStop(0.7, "#aac8e6");
+        bodyGrad.addColorStop(1, "#e6f1fc");
+      } else {
+        bodyGrad.addColorStop(0, "#0c2547");
+        bodyGrad.addColorStop(0.4, "#275b8f");
+        bodyGrad.addColorStop(0.68, "#dff0ff");
+        bodyGrad.addColorStop(1, "#ffffff");
+      }
       ctx.fillStyle = bodyGrad;
       ctx.beginPath();
       ctx.moveTo(16, 0);
@@ -370,8 +393,10 @@ export default function FlyingFish() {
       ctx.closePath();
       ctx.fill();
 
-      // Specular sunlit flank glint
-      ctx.strokeStyle = `rgba(255, 255, 255, ${(0.65 * shimmer).toFixed(3)})`;
+      // Specular flank glint
+      ctx.strokeStyle = isDark
+        ? `rgba(220, 236, 255, ${(0.58 * shimmer).toFixed(3)})`
+        : `rgba(255, 255, 255, ${(0.65 * shimmer).toFixed(3)})`;
       ctx.lineWidth = 1.25;
       ctx.beginPath();
       ctx.moveTo(11.5, 0.7);
@@ -382,9 +407,15 @@ export default function FlyingFish() {
       ctx.save();
       ctx.rotate(0.24 + wingFlutter);
       const nearWing = ctx.createLinearGradient(4.5, 0, -17, 14);
-      nearWing.addColorStop(0, "rgba(222, 240, 255, 0.78)");
-      nearWing.addColorStop(0.55, "rgba(176, 212, 244, 0.42)");
-      nearWing.addColorStop(1, "rgba(255, 255, 255, 0.1)");
+      if (isDark) {
+        nearWing.addColorStop(0, "rgba(186, 214, 242, 0.68)");
+        nearWing.addColorStop(0.55, "rgba(128, 168, 210, 0.34)");
+        nearWing.addColorStop(1, "rgba(218, 236, 255, 0.08)");
+      } else {
+        nearWing.addColorStop(0, "rgba(222, 240, 255, 0.78)");
+        nearWing.addColorStop(0.55, "rgba(176, 212, 244, 0.42)");
+        nearWing.addColorStop(1, "rgba(255, 255, 255, 0.1)");
+      }
       ctx.fillStyle = nearWing;
       ctx.beginPath();
       ctx.moveTo(5, 0.5);
@@ -392,7 +423,7 @@ export default function FlyingFish() {
       ctx.quadraticCurveTo(-10.5, 4, -3.5, 1.2);
       ctx.closePath();
       ctx.fill();
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.4)";
+      ctx.strokeStyle = isDark ? "rgba(215, 234, 255, 0.32)" : "rgba(255, 255, 255, 0.4)";
       ctx.lineWidth = 0.65;
       ctx.stroke();
       ctx.restore();
@@ -428,10 +459,17 @@ export default function FlyingFish() {
 
       // Sleek curved bottlenose dolphin silhouette
       const bodyGrad = ctx.createLinearGradient(0, -14, 0, 12);
-      bodyGrad.addColorStop(0, "#132945");
-      bodyGrad.addColorStop(0.36, "#2c4e72");
-      bodyGrad.addColorStop(0.66, "#8faec9");
-      bodyGrad.addColorStop(1, "#e6f0f8");
+      if (isDark) {
+        bodyGrad.addColorStop(0, "#081222");
+        bodyGrad.addColorStop(0.36, "#162d47");
+        bodyGrad.addColorStop(0.68, "#56799b");
+        bodyGrad.addColorStop(1, "#b4cde3");
+      } else {
+        bodyGrad.addColorStop(0, "#132945");
+        bodyGrad.addColorStop(0.36, "#2c4e72");
+        bodyGrad.addColorStop(0.66, "#8faec9");
+        bodyGrad.addColorStop(1, "#e6f0f8");
+      }
 
       ctx.fillStyle = bodyGrad;
       ctx.beginPath();
@@ -458,7 +496,7 @@ export default function FlyingFish() {
       ctx.fill();
 
       // Pectoral flipper
-      ctx.fillStyle = "#1b3656";
+      ctx.fillStyle = isDark ? "#0d1f36" : "#1b3656";
       ctx.beginPath();
       ctx.moveTo(14, 5.5);
       ctx.quadraticCurveTo(7, 17, -1, 18.5);
@@ -466,8 +504,8 @@ export default function FlyingFish() {
       ctx.closePath();
       ctx.fill();
 
-      // Sunlit wet-skin specular highlight along the arched dorsal spine
-      ctx.strokeStyle = "rgba(235, 246, 255, 0.58)";
+      // Specular highlight along the arched dorsal spine
+      ctx.strokeStyle = isDark ? "rgba(208, 228, 250, 0.52)" : "rgba(235, 246, 255, 0.58)";
       ctx.lineWidth = 1.6;
       ctx.lineCap = "round";
       ctx.beginPath();
@@ -508,10 +546,17 @@ export default function FlyingFish() {
 
       // Broad humpback whale tail stock extending deep below the waterline (y = +110)
       const flukeGrad = ctx.createLinearGradient(0, -52, 0, 54);
-      flukeGrad.addColorStop(0, "#0b1a2e");
-      flukeGrad.addColorStop(0.42, "#19304d");
-      flukeGrad.addColorStop(0.75, "#254263");
-      flukeGrad.addColorStop(1, "#0b1f38");
+      if (isDark) {
+        flukeGrad.addColorStop(0, "#050b16");
+        flukeGrad.addColorStop(0.42, "#0f2036");
+        flukeGrad.addColorStop(0.75, "#19314d");
+        flukeGrad.addColorStop(1, "#061120");
+      } else {
+        flukeGrad.addColorStop(0, "#0b1a2e");
+        flukeGrad.addColorStop(0.42, "#19304d");
+        flukeGrad.addColorStop(0.75, "#254263");
+        flukeGrad.addColorStop(1, "#0b1f38");
+      }
 
       ctx.fillStyle = flukeGrad;
       ctx.beginPath();
@@ -659,7 +704,9 @@ export default function FlyingFish() {
         const ry = rx * 0.24;
         const alpha = r.alpha * (1 - t);
 
-        ctx.strokeStyle = `rgba(238, 248, 255, ${alpha.toFixed(3)})`;
+        ctx.strokeStyle = isDark
+          ? `rgba(196, 220, 246, ${(alpha * 0.85).toFixed(3)})`
+          : `rgba(238, 248, 255, ${alpha.toFixed(3)})`;
         ctx.lineWidth = Math.max(0.7, 1.9 * (1 - t));
         ctx.beginPath();
         ctx.ellipse(r.x, r.y, rx, ry, 0, 0, Math.PI * 2);
@@ -803,7 +850,9 @@ export default function FlyingFish() {
 
         const t = d.life / d.maxLife;
         const alpha = d.alpha * (1 - t * t);
-        ctx.fillStyle = `rgba(244, 250, 255, ${alpha.toFixed(3)})`;
+        ctx.fillStyle = isDark
+          ? `rgba(202, 224, 248, ${(alpha * 0.82).toFixed(3)})`
+          : `rgba(244, 250, 255, ${alpha.toFixed(3)})`;
         ctx.beginPath();
         const r = d.mist ? d.radius * (1 + t * 0.9) : d.radius * (1 - t * 0.3);
         ctx.arc(d.x, d.y, Math.max(0.5, r), 0, Math.PI * 2);
@@ -815,6 +864,7 @@ export default function FlyingFish() {
 
     return () => {
       cancelAnimationFrame(rafId);
+      themeObserver.disconnect();
       ro.disconnect();
       io.disconnect();
     };

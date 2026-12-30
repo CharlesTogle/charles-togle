@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   color-scheme: light;
@@ -12,7 +13,35 @@
   --hairline-strong: rgba(29, 29, 31, 0.18);
   --accent: #0066cc;
   --accent-hover: #004fa3;
+  --accent-fill: #0066cc;
+  --accent-fill-hover: #004fa3;
+  --accent-underline: rgba(0, 102, 204, 0.32);
+  --selection-bg: rgba(0, 102, 204, 0.16);
+  --nav-frosted: rgba(255, 255, 255, 0.82);
+  --scrollbar-thumb: rgba(29, 29, 31, 0.2);
+  --scrollbar-thumb-hover: rgba(29, 29, 31, 0.34);
   --font-ui: var(--font-figtree), -apple-system, BlinkMacSystemFont, ui-sans-serif, system-ui, sans-serif;
+}
+
+html.dark {
+  color-scheme: dark;
+  --ground: #0d0e11;
+  --band: #16181d;
+  --band-hover: #1f2229;
+  --ink: #f5f5f7;
+  --ink-secondary: #c7c7cc;
+  --ink-tertiary: #98989d;
+  --hairline: rgba(245, 245, 247, 0.11);
+  --hairline-strong: rgba(245, 245, 247, 0.22);
+  --accent: #2997ff;
+  --accent-hover: #4da3ff;
+  --accent-fill: #0071e3;
+  --accent-fill-hover: #0062c4;
+  --accent-underline: rgba(41, 151, 255, 0.42);
+  --selection-bg: rgba(41, 151, 255, 0.28);
+  --nav-frosted: rgba(13, 14, 17, 0.82);
+  --scrollbar-thumb: rgba(245, 245, 247, 0.22);
+  --scrollbar-thumb-hover: rgba(245, 245, 247, 0.36);
 }
 
 @theme inline {
@@ -33,7 +62,7 @@ html {
   scroll-padding-top: 5rem;
   background-color: var(--ground);
   color: var(--ink);
-  scrollbar-color: rgba(29, 29, 31, 0.24) var(--ground);
+  scrollbar-color: var(--scrollbar-thumb) var(--ground);
   scrollbar-width: thin;
 }
 
@@ -50,7 +79,7 @@ body {
 }
 
 ::selection {
-  background: rgba(0, 102, 204, 0.16);
+  background: var(--selection-bg);
   color: var(--ink);
 }
 
@@ -70,13 +99,13 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(29, 29, 31, 0.2);
+  background: var(--scrollbar-thumb);
   border-radius: 9999px;
   border: 2px solid var(--ground);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(29, 29, 31, 0.34);
+  background: var(--scrollbar-thumb-hover);
 }
 
 .skip-link {
@@ -162,7 +191,7 @@ body {
   min-height: 44px;
   padding: 0.7rem 1.45rem;
   border-radius: 9999px;
-  background: var(--accent);
+  background: var(--accent-fill);
   color: #ffffff;
   font-size: 0.9375rem;
   font-weight: 600;
@@ -172,7 +201,7 @@ body {
 }
 
 .btn-primary:hover {
-  background: var(--accent-hover);
+  background: var(--accent-fill-hover);
 }
 
 .quiet-link {
@@ -183,7 +212,7 @@ body {
   font-size: 0.9375rem;
   font-weight: 500;
   text-decoration: underline;
-  text-decoration-color: rgba(0, 102, 204, 0.34);
+  text-decoration-color: var(--accent-underline);
   text-underline-offset: 0.24em;
   text-decoration-thickness: 1px;
   transition: color 160ms ease, text-decoration-color 160ms ease;
@@ -198,7 +227,7 @@ body {
   color: var(--accent);
   font-weight: 500;
   text-decoration: underline;
-  text-decoration-color: rgba(0, 102, 204, 0.3);
+  text-decoration-color: var(--accent-underline);
   text-underline-offset: 0.24em;
   text-decoration-thickness: 1px;
   transition: color 160ms ease, text-decoration-color 160ms ease;
@@ -207,6 +236,23 @@ body {
 .inline-link:hover {
   color: var(--accent-hover);
   text-decoration-color: var(--accent-hover);
+}
+
+/* Day base stays 100% opaque underneath; only the night layer fades 0 <-> 1 on top.
+   This guarantees combined foreground opacity stays 1.0 on every frame (zero letter bleed
+   through hair) and prevents the background brightness dip/flash during theme transitions. */
+.hero-day-layer {
+  opacity: 1;
+}
+
+.hero-night-layer {
+  opacity: 0;
+  will-change: opacity;
+  transition: opacity 700ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html.dark .hero-night-layer {
+  opacity: 1;
 }
 
 /* Unboxed metric band cells */

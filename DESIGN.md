@@ -12,6 +12,18 @@ colors:
   ios-blue-deep: "#004fa3"
   hairline-border: "rgba(29, 29, 31, 0.1)"
   hairline-strong: "rgba(29, 29, 31, 0.18)"
+  dark-ground: "#0d0e11"
+  dark-band: "#16181d"
+  dark-band-hover: "#1f2229"
+  dark-ink: "#f5f5f7"
+  dark-ink-secondary: "#c7c7cc"
+  dark-ink-tertiary: "#98989d"
+  dark-ios-blue: "#2997ff"
+  dark-ios-blue-hover: "#4da3ff"
+  dark-ios-blue-fill: "#0071e3"
+  dark-ios-blue-fill-hover: "#0062c4"
+  dark-hairline-border: "rgba(245, 245, 247, 0.11)"
+  dark-hairline-strong: "rgba(245, 245, 247, 0.22)"
 typography:
   display-footer:
     fontFamily: "Figtree, -apple-system, BlinkMacSystemFont, ui-sans-serif, system-ui, sans-serif"
@@ -103,9 +115,15 @@ Monochrome neutrals with a single Apple Blue interactive accent.
 - **Muted Caption** (`#6e6e73`): Dates, locations, and secondary counts (exceeds 4.5:1 on white and `#f5f5f7`).
 - **Hairline Border** (`rgba(29, 29, 31, 0.1)`): Crisp 1px section breaks and metric-column dividers.
 
+### Dark Mode Surfaces & Contrast
+- **Dark Ground** (`#0d0e11`): Off-black graphite primary canvas (never pure `#000000` void, zero ambient glow).
+- **Dark Band** (`#16181d`): Alternating full-width band surface for Metrics, Selected projects, and Technical stack / Education.
+- **Dark Ink Scale**: `#f5f5f7` primary (17.7:1 on ground), `#c7c7cc` secondary (11.5:1), `#98989d` tertiary (6.2:1+ on band) — every text level clears WCAG AA without squinting.
+- **Dark Accent Split**: `#2997ff` (`#4da3ff` hover) for links on dark surfaces (5.9:1+ contrast), and `#0071e3` (`#0062c4` hover) for filled primary CTA pills so white button text maintains 4.7:1+ contrast.
+
 ### Named Rules
-**The One Accent Rule.** Only `#0066cc` carries hue on the page, reserved for interactive controls, links, and the single focal contour line in the hero artwork.
-**The No-Gradient Rule.** No background glows, pastel blobs, or gradient buttons. Depth comes from alternating flat tonal bands and crisp 1px hairlines.
+**The One Accent Rule.** Only Apple Blue (`#0066cc` light / `#2997ff`–`#0071e3` dark) carries hue on the page, reserved for interactive controls, links, and active markers.
+**The No-Gradient Rule.** No background glows, pastel blobs, neon halos, or gradient buttons. Depth comes from alternating flat tonal bands and crisp 1px hairlines.
 
 ## Typography
 
@@ -153,7 +171,7 @@ Minimal, high-clarity controls with 44px minimum tap height and crisp focus outl
 - Full-width `#f5f5f7` strip split into 4 hairline-divided columns on desktop (`~90%`, `44%`, `460K+`, `~5s`). Zero boxes, zero pill badges, zero arrows; clicking jumps cleanly to the corresponding `#role-*` entry in Experience.
 
 ### iOS Lock Screen Depth Hero (`Hero`)
-- Full-bleed `100vw × 100svh` viewport stacking: (1) Nano Banana 16:9 expanded portrait photograph (`public/hero-portrait.jpg`), (2) colossal white Figtree `<h1>` (`Software Engineer`, `clamp(4.6rem, 12.6vw, 13.5rem)` on `sm+`) tucked across the sky behind the subject's hair, (3) pixel-exact foreground alpha cutout WebP (`public/hero-portrait-fg.webp`, `2688×1512`) overlapping the headline and ambient ocean wildlife (`FlyingFish.tsx`), and (4) a minimal single-row bottom bar (`Charles Nathaniel Togle · Parallel Distribution` + email pill + `Resume (PDF)` link) over a light ocean scrim leading directly into the full-width `#f5f5f7` Keynote metrics band below.
+- Full-bleed `100vw × 100svh` viewport stacking: (1) Nano Banana 16:9 expanded portrait photographs (`public/hero-portrait.jpg` for daylight and `public/hero-portrait-night.jpg` with an off-camera upper-left full moon shimmering across the left night ocean and matching directional moonlight on Charles for dark mode; day layers stay solid underneath while only the night layers dissolve `0 ↔ 1` so combined foreground opacity stays `1.0` with zero headline bleed), (2) colossal white Figtree `<h1>` (`Software Engineer`, `clamp(4.6rem, 12.6vw, 13.5rem)` on `sm+`) tucked across the sky behind the subject's hair, (3) pixel-exact foreground alpha cutout WebPs (`public/hero-portrait-fg.webp` and `public/hero-portrait-night-fg.webp`, `2688×1512`) overlapping the headline and theme-aware ambient ocean wildlife (`FlyingFish.tsx`), and (4) a minimal single-row bottom bar (`Charles Nathaniel Togle · Parallel Distribution` + email pill + `Resume (PDF)` link) over an ocean scrim leading directly into the full-width Keynote metrics band below.
 
 ## Do's and Don'ts
 
