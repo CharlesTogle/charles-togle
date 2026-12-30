@@ -5,32 +5,65 @@ const toSentenceCase = (label: string) => label.charAt(0) + label.slice(1).toLow
 
 export default function Background() {
   return (
-    <section id="background" className="section">
-      <div className="shell grid gap-14 lg:grid-cols-2 lg:gap-20">
+    <section id="skills" aria-labelledby="skills-heading" className="border-t border-hairline bg-band py-16 sm:py-24">
+      <div className="shell grid gap-14 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.95fr)] lg:gap-20">
         <div>
-          <h2 className="display display-md">Tools I work with</h2>
-          <dl className="mt-8 border-b border-rule">
+          <h2 id="skills-heading" className="display-section pb-6 border-b border-hairline">
+            Technical stack
+          </h2>
+
+          <dl className="divide-y divide-hairline">
             {skillGroups.map((group) => (
-              <div key={group.label} className="grid gap-1 border-t border-rule py-4 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-6">
-                <dt className="text-sm text-muted">{toSentenceCase(group.label)}</dt>
-                <dd>{group.skills.map((skill) => skill.name).join(", ")}</dd>
+              <div
+                key={group.label}
+                className="grid gap-1.5 py-4 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-6"
+              >
+                <dt className="text-[0.875rem] font-medium text-ink-tertiary">
+                  {toSentenceCase(group.label)}
+                </dt>
+                <dd className="text-[0.95rem] leading-[1.58] text-ink">
+                  {group.skills.map((skill) => skill.name).join(", ")}
+                </dd>
               </div>
             ))}
           </dl>
         </div>
 
         <div>
-          <h2 className="display display-md">Education</h2>
-          <div className="mt-8 border-b border-rule">
+          <h2 className="display-section pb-6 border-b border-hairline">Education</h2>
+
+          <div className="pt-6">
             {educationEntries.map((entry) => (
-              <div key={entry.degree} className="border-t border-rule py-4">
-                {entry.period ? <p className="text-sm text-muted">{toSentenceCase(entry.period)}</p> : null}
-                <h3 className="mt-1 font-semibold">{entry.degree}</h3>
-                <p className="text-muted">{entry.school}</p>
+              <div key={entry.degree}>
+                <h3 className="text-[1.14rem] leading-snug font-bold tracking-[-0.015em] text-ink">
+                  {entry.degree}
+                </h3>
+                <p className="mt-1.5 text-[0.95rem] text-ink-secondary">
+                  {entry.school}
+                  {entry.period ? (
+                    <span className="tabular text-[0.875rem] text-ink-tertiary">
+                      {" "}· {entry.period}
+                    </span>
+                  ) : null}
+                </p>
+
+                {entry.gwa ? (
+                  <p className="mt-5 flex items-baseline gap-2.5">
+                    <span className="tabular text-[1.75rem] leading-none font-bold tracking-[-0.03em] text-ink">
+                      {entry.gwa}
+                    </span>
+                    <span className="text-[0.875rem] font-medium text-ink-secondary">
+                      Current running GWA
+                    </span>
+                  </p>
+                ) : null}
+
                 {entry.bullets.length > 0 ? (
-                  <ul className="mt-2 grid gap-0.5 text-sm">
+                  <ul className="mt-5 space-y-2 text-[0.92rem] text-ink-secondary">
                     {entry.bullets.map((bullet) => (
-                      <li key={bullet}>{bullet}</li>
+                      <li key={bullet} className="tabular">
+                        {bullet}
+                      </li>
                     ))}
                   </ul>
                 ) : null}

@@ -1,96 +1,111 @@
-import Image from "next/image";
-import { experiences, projects, type ExperienceEntry } from "../data/portfolio";
+import type { ReactNode } from "react";
+import { experiences, projects, type ExperienceBullet } from "../data/portfolio";
 import ProjectLinks from "./ProjectLinks";
 
-interface CompanyGroup {
-  company: string;
-  location: string;
-  roles: ExperienceEntry[];
-}
+function renderHighlightedBullet(bullet: ExperienceBullet): ReactNode {
+  if (bullet.highlights.length === 0) return bullet.text;
 
-// Consecutive roles at the same company collapse into one block, so a
-// progression like consultant -> engineer -> specialist reads as one story.
-function groupByCompany(entries: ExperienceEntry[]): CompanyGroup[] {
-  return entries.reduce<CompanyGroup[]>((groups, entry) => {
-    const last = groups.at(-1);
-    if (last && last.company === entry.company) {
-      last.roles.push(entry);
-    } else {
-      groups.push({ company: entry.company, location: entry.location, roles: [entry] });
-    }
-    return groups;
-  }, []);
+  const escaped = bullet.highlights
+    .map((h) => h.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+    .sort((a, b) => b.length - a.length);
+  const pattern = new RegExp(`(${escaped.join("|")})`, "g");
+  const parts = bullet.text.split(pattern);
+  const highlightSet = new Set(bullet.highlights);
+
+  return parts.map((part, index) =>
+    highlightSet.has(part) ? (
+      <strong key={index} className="font-semibold text-ink">
+        {part}
+      </strong>
+    ) : (
+      <span key={index}>{part}</span>
+    ),
+  );
 }
 
 export default function Experience() {
-  const groups = groupByCompany(experiences);
-
   return (
-    <section id="experience" className="section">
+    <section id="experience" aria-labelledby="experience-heading" className="bg-ground py-16 sm:py-24">
       <div className="shell">
-        <h2 className="display display-lg">Experience</h2>
-
-        <div className="mt-14 grid gap-14">
-          {groups.map((group) => (
-            <article key={`${group.company}-${group.roles[0].period}`} className="grid gap-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-14">
-              <div>
-                <h3 className="display display-md">{group.company}</h3>
-                <p className="mt-2 text-sm text-muted">{group.location}</p>
-                {group.roles.length > 1 ? (
-                  <p className="mt-4 text-sm">
-                    {group.roles.length} roles, from {group.roles.at(-1)?.title} to {group.roles[0].title}
-                  </p>
-                ) : null}
-              </div>
-
-              <ol className="grid gap-8 border-l border-rule pl-6">
-                {group.roles.map((role, index) => {
-                  const project = projects.find((p) => p.slug === role.projectSlug);
-                  return (
-                    <li
-                      key={`${role.title}-${role.period}`}
-                      id={project ? `project-${project.slug}` : undefined}
-                      className="relative"
-                    >
-                      <span
-                        aria-hidden="true"
-                        className={`absolute -left-[calc(1.5rem+4.5px)] top-2 size-2 rounded-full ${index === 0 ? "bg-signal" : "bg-rule-strong"}`}
-                      />
-                      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                        <h4 className="text-lg font-semibold">{role.title}</h4>
-                        <p className="text-sm text-muted">{role.period}</p>
-                      </div>
-                      <ul className="mt-3 grid list-disc gap-2 pl-5 text-muted marker:text-rule-strong">
-                        {role.bullets.map((bullet) => (
-                          <li key={bullet} className="max-w-[70ch]">
-                            {bullet}
-                          </li>
-                        ))}
-                      </ul>
-                      {project ? (
-                        <div className="mt-4 grid gap-3 pl-5">
-                          {project.screenshot ? (
-                            <div className="relative aspect-16/10 max-w-xl overflow-hidden rounded-md border border-rule bg-panel">
-                              <Image
-                                src={project.screenshot}
-                                alt={`${project.name} screenshot`}
-                                fill
-                                sizes="(min-width: 1024px) 36rem, 100vw"
-                                className={project.screenshotFit === "contain" ? "object-contain" : "object-cover object-top"}
-                              />
-                            </div>
-                          ) : null}
-                          <p className="text-sm text-muted">{project.tech.join(", ")}</p>
-                          <ProjectLinks project={project} />
-                        </div>
-                      ) : null}
-                    </li>
-                  );
-                })}
-              </ol>
-            </article>
-          ))}
+        <div className="flex flex-wrap items-baseline justify-between gap-4 pb-8 border-b border-hairline">
+          <h2 id="experience-heading" className="display-section">
+            Experience
+          </h2>
+          <p className="tabular text-[0.875rem] text-ink-tertiary">
+            4 roles · Sep 2025 – present
+          </p>
         </div>
+
+        <ol className="divide-y divide-hairline">
+          {experiences.map((role) => {
+            const project = role.projectSlug
+              ? projects.find((item) => item.slug === role.projectSlug)
+              : undefined;
+
+            return (
+              <li
+                key={role.id}
+                id={role.id}
+                className="role-entry -mx-4 px-4 py-10 sm:py-12 rounded-xl"
+              >
+                <article className="grid gap-8 lg:grid-cols-[minmax(0,300px)_minmax(0,1fr)] lg:gap-14">
+                  <div className="lg:sticky lg:top-24 lg:self-start">
+                    <h3 className="text-[1.35rem] leading-tight font-bold tracking-[-0.02em] text-ink">
+                      {role.company}
+                    </h3>
+
+                    <p className="mt-1 text-[0.98rem] font-semibold text-ink-secondary">
+                      {role.title}
+                      {role.current ? (
+                        <span className="ml-2 text-[0.82rem] font-medium text-accent">
+                          · Current
+                        </span>
+                      ) : null}
+                    </p>
+
+                    <p className="tabular mt-1.5 text-[0.86rem] text-ink-tertiary">
+                      <time>{role.period}</time> · {role.location}
+                    </p>
+
+                    {role.keyFigures.length > 0 ? (
+                      <dl className="mt-6 flex flex-wrap gap-x-6 gap-y-3.5 border-t border-hairline pt-4">
+                        {role.keyFigures.map((fig) => (
+                          <div key={`${role.id}-${fig.value}`} className="flex min-w-[82px] flex-col-reverse">
+                            <dt className="mt-0.5 text-[0.76rem] leading-snug text-ink-tertiary">
+                              {fig.label}
+                            </dt>
+                            <dd className="tabular text-[1.32rem] leading-tight font-bold tracking-[-0.028em] text-ink">
+                              {fig.value}
+                            </dd>
+                          </div>
+                        ))}
+                      </dl>
+                    ) : null}
+                  </div>
+
+                  <div>
+                    <ul className="space-y-4 text-[1rem] leading-[1.64] text-ink-secondary">
+                      {role.bullets.map((bullet) => (
+                        <li key={bullet.text} className="max-w-[66ch]">
+                          {renderHighlightedBullet(bullet)}
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="mt-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-2.5 text-[0.84rem]">
+                      <p className="text-ink-tertiary">{role.tech.join(" · ")}</p>
+                      {role.links ? (
+                        <ProjectLinks name={role.company} links={role.links} />
+                      ) : project ? (
+                        <ProjectLinks name={project.name} links={project.links} />
+                      ) : null}
+                    </div>
+                  </div>
+                </article>
+              </li>
+            );
+          })}
+        </ol>
       </div>
     </section>
   );

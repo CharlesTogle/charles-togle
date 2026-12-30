@@ -33,7 +33,7 @@ export const skillGroups: SkillGroup[] = [
   {
     label: 'CLOUD & DEVOPS',
     skills: [
-      { name: 'AWS (S3, CloudFront, RDS, Route53, Lightsail)' },
+      { name: 'AWS (S3, CloudFront, RDS, Route53, Lightsail, ECS, Fargate, ELB, EC2)' },
       { name: 'GCP' },
       { name: 'Docker' },
       { name: 'Nginx' },

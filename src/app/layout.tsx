@@ -1,33 +1,38 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
-import { Archivo, JetBrains_Mono } from "next/font/google";
+import { Figtree } from "next/font/google";
 import Nav from "./components/Nav";
-import { contactItems, findContact } from "./data/about";
+import { contactItems, findContact, profileMeta } from "./data/about";
 import { siteUrl } from "./helpers/siteUrl";
 import "./globals.css";
 
-const archivo = Archivo({
+const figtree = Figtree({
   subsets: ["latin"],
-  axes: ["wdth"],
-  variable: "--font-archivo",
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  variable: "--font-figtree",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
-});
-
-const siteName = "Charles Nathaniel Togle";
-const siteTitle = `${siteName} | Full-Stack Engineer`;
+const siteName = profileMeta.fullName;
+const siteTitle = `${siteName} — Software Engineer | ${profileMeta.domain}`;
 const siteDescription =
-  "Charles Togle is a full-stack engineer based in Pasay. Explore the systems he has shipped, from web apps to home servers.";
+  "Charles Nathaniel Togle is a Software Engineer at Parallel Distribution (Makati City, PH) open to select freelance and consulting. Proven production impact: ~90% lower video-search cost on AWS, 44% Node.js heap reclaimed, 460K+ CRM records migrated, and 5 FTEs automated.";
+
 const ogImage = {
   url: "/og-image.png",
   width: 1200,
   height: 630,
-  alt: "Charles Togle portfolio: I build the systems behind the software.",
+  alt: "Charles Nathaniel Togle — Software Engineer (6digits.dev)",
 };
+
 const email = findContact("EMAIL")?.href;
+
+export const viewport: Viewport = {
+  themeColor: "#FFFFFF",
+  colorScheme: "light",
+  width: "device-width",
+  initialScale: 1,
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -39,15 +44,24 @@ export const metadata: Metadata = {
     template: `%s | ${siteName}`,
   },
   description: siteDescription,
-  applicationName: siteName,
+  applicationName: profileMeta.domain,
   authors: [{ name: siteName, url: siteUrl }],
   creator: siteName,
+  publisher: siteName,
+  category: "technology",
   keywords: [
-    "Charles Togle",
     "Charles Nathaniel Togle",
-    "full-stack engineer",
-    "software engineer portfolio",
-    "University of Makati",
+    "Charles Togle",
+    "6digits.dev",
+    "Software Engineer",
+    "Full-Stack Engineer",
+    "Parallel Distribution",
+    "Next.js Engineer",
+    "PostgreSQL",
+    "Supabase",
+    "AWS",
+    "Node.js",
+    "Makati City",
     "Philippines",
   ],
   robots: {
@@ -58,6 +72,7 @@ export const metadata: Metadata = {
       follow: true,
       "max-image-preview": "large",
       "max-snippet": -1,
+      "max-video-preview": -1,
     },
   },
   icons: {
@@ -67,11 +82,12 @@ export const metadata: Metadata = {
     title: siteTitle,
     description: siteDescription,
     url: "/",
-    siteName,
+    siteName: `${siteName} · ${profileMeta.domain}`,
     locale: "en_US",
     type: "profile",
     firstName: "Charles Nathaniel",
     lastName: "Togle",
+    username: "CharlesTogle",
     images: [ogImage],
   },
   twitter: {
@@ -82,27 +98,68 @@ export const metadata: Metadata = {
   },
 };
 
-const personJsonLd = {
+const structuredData = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: siteName,
-  jobTitle: "Full-Stack Engineer",
-  alumniOf: {
-    "@type": "CollegeOrUniversity",
-    name: "University of Makati",
-  },
-  description: siteDescription,
-  url: siteUrl,
-  image: `${siteUrl}/profile.png`,
-  email,
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Pasay City",
-    addressCountry: "PH",
-  },
-  sameAs: contactItems
-    .map((item) => item.href)
-    .filter((href): href is string => href?.startsWith("https://") ?? false),
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${siteUrl}/#person`,
+      name: siteName,
+      alternateName: [profileMeta.shortName, profileMeta.domain],
+      jobTitle: profileMeta.currentTitle,
+      worksFor: {
+        "@type": "Organization",
+        name: profileMeta.currentCompany,
+      },
+      alumniOf: {
+        "@type": "CollegeOrUniversity",
+        name: "University of Makati",
+      },
+      knowsAbout: [
+        "Full-Stack Software Engineering",
+        "TypeScript",
+        "Next.js",
+        "React",
+        "Node.js",
+        "PostgreSQL",
+        "Supabase",
+        "AWS",
+        "Video Search and AI Systems",
+        "System Reliability",
+      ],
+      description: siteDescription,
+      url: siteUrl,
+      image: `${siteUrl}/profile.png`,
+      email,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Makati City",
+        addressRegion: "Metro Manila",
+        addressCountry: "PH",
+      },
+      sameAs: contactItems
+        .map((item) => item.href)
+        .filter((href): href is string => href?.startsWith("https://") ?? false),
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      url: siteUrl,
+      name: `${profileMeta.domain} — ${siteName}`,
+      description: siteDescription,
+      author: { "@id": `${siteUrl}/#person` },
+      inLanguage: "en-US",
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": `${siteUrl}/#profilepage`,
+      url: siteUrl,
+      name: siteTitle,
+      isPartOf: { "@id": `${siteUrl}/#website` },
+      mainEntity: { "@id": `${siteUrl}/#person` },
+      dateModified: "2026-12-30",
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -111,17 +168,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${archivo.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" className={figtree.variable}>
       <body>
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c"),
+            __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
           }}
         />
         <Nav />
-        {/* Clipped so content falling into the black hole can never grow the page */}
-        <main className="overflow-clip">{children}</main>
+        <main id="main-content">{children}</main>
         <Analytics />
       </body>
     </html>

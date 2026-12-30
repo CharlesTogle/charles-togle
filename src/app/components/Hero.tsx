@@ -1,5 +1,112 @@
-import SolarHero from "./solar/SolarHero";
+import { findContact, profileMeta } from "../data/about";
+import { headlineMetrics } from "../data/portfolio";
+import FlyingFish from "./FlyingFish";
 
 export default function Hero() {
-  return <SolarHero />;
+  const email = findContact("EMAIL");
+
+  return (
+    <>
+      <section
+        id="top"
+        aria-labelledby="hero-heading"
+        className="relative flex h-svh min-h-[600px] w-full flex-col justify-end overflow-hidden bg-[#1e4068]"
+      >
+        {/* Layer 1: Full-bleed expanded 2x Retina landscape photograph */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/hero-portrait.jpg"
+          alt="Charles Nathaniel Togle, Software Engineer"
+          fetchPriority="high"
+          className="absolute inset-0 z-0 h-full w-full object-cover object-[50%_20%] sm:object-[50%_22%] select-none"
+        />
+
+        {/* Subtle upper sky veil so crisp white display typography reads over bright clouds */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[50%] bg-gradient-to-b from-[#0b1f3b]/26 via-[#0b1f3b]/6 to-transparent"
+        />
+
+        {/* Layer 2: Colossal iOS Lock Screen depth headline tucked behind Charles's portrait */}
+        <div className="pointer-events-none absolute inset-x-0 top-[max(4.25rem,14%)] z-20 flex justify-center px-2 sm:top-[max(4.5rem,17.5%)] lg:top-[max(4.5rem,17%)]">
+          <h1
+            id="hero-heading"
+            className="depth-display text-center text-white/[0.97] select-none sm:whitespace-nowrap"
+          >
+            Software
+            <br className="sm:hidden" /> Engineer
+          </h1>
+        </div>
+
+        {/* Layer 2.5 (z-25): Realistic ambient schools of flying fish gliding over the sea behind Charles */}
+        <FlyingFish />
+
+        {/* Layer 3: Pixel-exact foreground depth cutout of Charles placed in front of headline & flying fish */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/hero-portrait-fg.webp"
+          alt=""
+          aria-hidden="true"
+          fetchPriority="high"
+          className="pointer-events-none absolute inset-0 z-30 h-full w-full object-cover object-[50%_20%] sm:object-[50%_22%] select-none"
+        />
+
+        {/* Layer 4: Minimal single-row bottom bar */}
+        <div className="relative z-40 w-full bg-gradient-to-t from-[#08111f]/78 via-[#08111f]/35 to-transparent pt-14 pb-6 sm:pb-7">
+          <div className="shell flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+            <p className="text-[0.98rem] text-white/90 sm:text-[1.05rem]">
+              <strong className="font-semibold text-white">{profileMeta.fullName}</strong>
+              <span aria-hidden="true" className="mx-2 text-white/45">·</span>
+              <span>{profileMeta.currentCompany}</span>
+            </p>
+
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+              {email?.href ? (
+                <a
+                  href={email.href}
+                  className="inline-flex min-h-10 items-center justify-center rounded-full bg-white px-4.5 py-2 text-[0.88rem] font-semibold tracking-[-0.01em] text-ink transition-colors hover:bg-white/90"
+                >
+                  {email.val}
+                </a>
+              ) : null}
+
+              <a
+                href="/RESUME_CHARLES_TOGLE.pdf"
+                download
+                className="inline-flex min-h-10 items-center text-[0.88rem] font-medium text-white/92 underline decoration-white/45 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
+              >
+                Resume (PDF)
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Unboxed full-width Keynote metrics band directly beneath the 100svh hero */}
+      <section
+        id="metrics"
+        aria-label="Verified production engineering metrics"
+        className="border-b border-hairline bg-band"
+      >
+        <div className="shell grid divide-y divide-hairline sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4">
+          {headlineMetrics.map((metric) => (
+            <a key={metric.id} href={`#${metric.roleId}`} className="metric-cell group">
+              <p className="tabular text-[2.45rem] leading-none font-bold tracking-[-0.036em] text-ink sm:text-[2.75rem]">
+                {metric.value}
+              </p>
+              <p className="mt-3 text-[0.95rem] font-semibold tracking-[-0.01em] text-ink">
+                {metric.label}
+              </p>
+              <p className="tabular mt-1 text-[0.84rem] leading-[1.48] text-ink-secondary">
+                {metric.baseline} · {metric.detail}
+              </p>
+              <span className="metric-company mt-auto pt-3 text-[0.8rem] font-medium text-accent underline decoration-transparent underline-offset-4 transition-colors">
+                {metric.company}
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+    </>
+  );
 }

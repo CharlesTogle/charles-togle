@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-30T13:18:00Z",
+  "title": "Design System: 6digits.dev — Charles Nathaniel Togle",
+  "extensions": {
+    "colorMeta": {
+      "surface-white": {
+        "role": "neutral",
+        "displayName": "Surface White",
+        "canonical": "#ffffff",
+        "tonalRamp": ["#1d1d1f", "#3a3a3d", "#5c5c61", "#828287", "#a8a8ad", "#ceced2", "#ebebee", "#ffffff"]
+      },
+      "band-gray": {
+        "role": "neutral",
+        "displayName": "Band Gray",
+        "canonical": "#f5f5f7",
+        "tonalRamp": ["#1c1c1f", "#38383d", "#57575e", "#7a7a82", "#9e9ea6", "#c3c3ca", "#e2e2e7", "#f5f5f7"]
+      },
+      "band-step": {
+        "role": "neutral",
+        "displayName": "Band Step",
+        "canonical": "#eceef2",
+        "tonalRamp": ["#1a1d24", "#343945", "#515868", "#737b8e", "#979fb1", "#bcc2d0", "#dadee7", "#eceef2"]
+      },
+      "apple-ink": {
+        "role": "neutral",
+        "displayName": "Apple Ink",
+        "canonical": "#1d1d1f",
+        "tonalRamp": ["#1d1d1f", "#313135", "#4a4a4f", "#68686e", "#88888f", "#ababb2", "#d0d0d6", "#f2f2f5"]
+      },
+      "slate-body": {
+        "role": "neutral",
+        "displayName": "Slate Body",
+        "canonical": "#424245",
+        "tonalRamp": ["#1c1c1e", "#2f2f33", "#424245", "#606066", "#818188", "#a5a5ac", "#ccccd1", "#f0f0f2"]
+      },
+      "muted-caption": {
+        "role": "neutral",
+        "displayName": "Muted Caption",
+        "canonical": "#6e6e73",
+        "tonalRamp": ["#1e1e21", "#37373c", "#525259", "#6e6e73", "#8e8e94", "#b0b0b6", "#d4d4d9", "#f2f2f5"]
+      },
+      "ios-blue": {
+        "role": "primary",
+        "displayName": "iOS Blue",
+        "canonical": "#0066cc",
+        "tonalRamp": ["#00244a", "#003c7a", "#004fa3", "#0066cc", "#2684e5", "#5ca8f2", "#a3cff9", "#e6f2fd"]
+      },
+      "ios-blue-deep": {
+        "role": "primary",
+        "displayName": "iOS Blue Deep",
+        "canonical": "#004fa3",
+        "tonalRamp": ["#001c3b", "#003166", "#00428a", "#004fa3", "#1d6fc7", "#5298e0", "#99c5f2", "#e2effc"]
+      }
+    },
+    "typographyMeta": {
+      "display-footer": { "displayName": "Footer Display", "purpose": "Full-scale closing call-to-action headline." },
+      "display-hero": { "displayName": "Hero Display", "purpose": "Primary page h1." },
+      "display-section": { "displayName": "Section Display", "purpose": "Standalone section headings." },
+      "metric-figure": { "displayName": "Metric Figure", "purpose": "Unboxed tabular headline impact numerals." },
+      "body": { "displayName": "Body", "purpose": "Experience bullets and project summaries." },
+      "button": { "displayName": "Button", "purpose": "Primary pill action label." },
+      "label": { "displayName": "Label", "purpose": "Navigation links, dates, and metadata." }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-optical",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Subtle pointer parallax on the hero contour relief."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Action Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Single solid iOS Blue capsule button used once in the hero and once in the footer.",
+      "html": "<a href=\"mailto:charles3togle@gmail.com\" class=\"ds-btn-primary\">charles3togle@gmail.com</a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 11px 23px; border-radius: 9999px; background: var(--accent, #0066cc); color: #ffffff; font-family: Figtree, -apple-system, sans-serif; font-size: 15px; font-weight: 600; text-decoration: none; letter-spacing: -0.01em; transition: background-color 160ms ease; } .ds-btn-primary:hover { background: var(--accent-hover, #004fa3); } .ds-btn-primary:focus-visible { outline: 2px solid #0066cc; outline-offset: 3px; }"
+    },
+    {
+      "name": "Quiet Secondary Link",
+      "kind": "button",
+      "description": "Underlined iOS Blue text link for secondary actions like downloading the resume.",
+      "html": "<a href=\"#\" class=\"ds-quiet-link\">Download resume (PDF)</a>",
+      "css": ".ds-quiet-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent, #0066cc); font-family: Figtree, -apple-system, sans-serif; font-size: 15px; font-weight: 500; text-decoration: underline; text-decoration-color: rgba(0, 102, 204, 0.34); text-underline-offset: 4px; transition: color 160ms ease, text-decoration-color 160ms ease; } .ds-quiet-link:hover { color: #004fa3; text-decoration-color: #004fa3; }"
+    },
+    {
+      "name": "Unboxed Metric Column",
+      "kind": "custom",
+      "description": "Hairline-separated Keynote-style metric cell inside the full-width #f5f5f7 band.",
+      "html": "<a href=\"#role-parallel-distribution\" class=\"ds-metric-col\"><div class=\"ds-metric-val\">~90%</div><div class=\"ds-metric-label\">Video-search cost cut</div><div class=\"ds-metric-detail\">~$3K/mo → ~90% lower · 86.5% vs 87.0% top-5 on 1,786 videos.</div><div class=\"ds-metric-co\">Parallel Distribution</div></a>",
+      "css": ".ds-metric-col { display: flex; flex-direction: column; width: 270px; padding: 24px; background: #f5f5f7; border-left: 1px solid rgba(29, 29, 31, 0.1); color: #1d1d1f; text-decoration: none; font-family: Figtree, -apple-system, sans-serif; } .ds-metric-val { font-size: 42px; font-weight: 700; letter-spacing: -0.036em; line-height: 1; font-variant-numeric: tabular-nums; } .ds-metric-label { margin-top: 12px; font-size: 15px; font-weight: 600; } .ds-metric-detail { margin-top: 4px; font-size: 13.5px; line-height: 1.48; color: #424245; } .ds-metric-co { margin-top: 12px; font-size: 13px; font-weight: 500; color: #0066cc; }"
+    },
+    {
+      "name": "Clean Header Navigation",
+      "kind": "nav",
+      "description": "Solid white sticky bar with 1px bottom hairline, text links, and one right-aligned email link.",
+      "html": "<header class=\"ds-nav\"><span class=\"ds-brand\">Charles Togle</span><nav class=\"ds-links\"><a href=\"#experience\">Experience</a><a href=\"#projects\">Projects</a><a href=\"#recognition\">Recognition</a></nav><a href=\"mailto:charles3togle@gmail.com\" class=\"ds-email\">Email me</a></header>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; height: 60px; padding: 0 24px; background: #ffffff; border-bottom: 1px solid rgba(29, 29, 31, 0.1); font-family: Figtree, -apple-system, sans-serif; } .ds-brand { font-size: 15px; font-weight: 600; color: #1d1d1f; } .ds-links { display: flex; gap: 24px; } .ds-links a { font-size: 14px; font-weight: 500; color: #424245; text-decoration: none; } .ds-links a:hover { color: #1d1d1f; } .ds-email { font-size: 14px; font-weight: 600; color: #0066cc; text-decoration: none; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Apple Hardware Monograph",
+    "overview": "6digits.dev applies Apple Human Interface restraint directly to the web: pure white (#ffffff) and Apple light-gray (#f5f5f7) full-width bands alternate to pace the page without wrapping every section in soft-shadowed rounded boxes. Every visual element earns its place — one crisp solid button for the primary action, quiet underlined links for secondary actions, tabular Figtree numerals for maximum metric visibility, and a sharp monochrome-plus-blue architectural contour relief in the hero with zero pastel blobs or decorative blur.",
+    "keyCharacteristics": [
+      "Alternating full-width #ffffff and #f5f5f7 structural bands separated by 1px hairlines — zero nested cards, zero drop-shadow card walls.",
+      "Monochrome ink scale (#1d1d1f / #424245 / #6e6e73) paired with a single interactive accent (#0066cc iOS Blue).",
+      "Single-family Figtree typography in sentence case across all headings, prose, and tabular numbers.",
+      "Unboxed 4-column Keynote-style metric band directly below the hero linking straight to role proof in Experience.",
+      "Deliberate layout variety across sections: asymmetric hero, 4-column metric strip, 2-column Experience ledger, 2-column Projects grid, 3-column Recognition index, asymmetric Stack/Education spread, and a full-scale closing footer."
+    ],
+    "rules": [
+      { "name": "The One Accent Rule", "body": "Only #0066cc carries hue on the page, reserved for interactive controls, links, and the single focal contour line in the hero artwork.", "section": "colors" },
+      { "name": "The No-Gradient Rule", "body": "No background glows, pastel blobs, or gradient buttons. Depth comes from alternating flat tonal bands and crisp 1px hairlines.", "section": "colors" },
+      { "name": "The Sentence Case Rule", "body": "Use sentence case across headings, labels, and buttons; capitalize only first words and proper nouns.", "section": "typography" },
+      { "name": "The Standalone Heading Rule", "body": "Never add eyebrow labels above headings or explanatory filler sentences underneath clear headings.", "section": "typography" }
+    ],
+    "dos": [
+      "Do separate sections with alternating flat #ffffff and #f5f5f7 bands and generous whitespace.",
+      "Do keep one primary filled button per CTA zone and render secondary options as quiet text links.",
+      "Do use sentence case and tabular Figtree numerals everywhere.",
+      "Do keep 44px minimum touch height on all links and buttons on mobile."
+    ],
+    "donts": [
+      "Don't wrap entire sections in rounded-24px cards with soft drop shadows.",
+      "Don't add pastel gradient blobs, radial hero glows, pulsing status dots, or decorative little arrows on every tile.",
+      "Don't add explanatory filler sentences under self-evident headings (Experience, Recognition, Selected projects).",
+      "Don't repeat the same button three times on one viewport."
+    ]
+  }
+}
