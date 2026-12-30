@@ -139,9 +139,9 @@ body {
 
 /* Type ramp */
 .depth-display {
-  font-size: clamp(3.5rem, 16.5vw, 4.6rem);
+  font-size: clamp(3.35rem, 16vw, 4.75rem);
   font-weight: 700;
-  line-height: 0.88;
+  line-height: 0.9;
   letter-spacing: -0.048em;
   text-shadow: 0 8px 32px rgba(8, 20, 44, 0.26);
 }
@@ -149,6 +149,31 @@ body {
 @media (min-width: 640px) {
   .depth-display {
     font-size: clamp(4.6rem, 12.6vw, 13.5rem);
+    line-height: 0.88;
+  }
+}
+
+/* Portrait vs landscape hero framing synchronized with <picture media="(max-aspect-ratio: 4/5)"> */
+.hero-media {
+  object-position: 50% 22%;
+}
+
+.hero-headline-wrap {
+  top: max(4.5rem, 17%);
+}
+
+@media (max-aspect-ratio: 4/5) {
+  .hero-media {
+    object-position: 50% 100%;
+  }
+
+  .hero-headline-wrap {
+    top: max(7.5rem, 35.5%);
+  }
+
+  .depth-display {
+    font-size: clamp(3.95rem, 19.5vw, 5.25rem);
+    line-height: 0.9;
   }
 }
 

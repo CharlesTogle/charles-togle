@@ -12,35 +12,39 @@ export default function Hero() {
         aria-labelledby="hero-heading"
         className="relative flex h-svh min-h-[600px] w-full flex-col justify-end overflow-hidden bg-[#1e4068] dark:bg-[#070d18]"
       >
-        {/* Layer 1: Full-bleed expanded 2x Retina landscape photographs (day base + moonlit night dissolve) */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/hero-portrait.jpg"
-          alt="Charles Nathaniel Togle, Software Engineer"
-          loading="eager"
-          decoding="async"
-          fetchPriority="high"
-          className="hero-day-layer absolute inset-0 z-0 h-full w-full object-cover object-[50%_20%] sm:object-[50%_22%] select-none"
-        />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/hero-portrait-night.jpg?v=2"
-          alt=""
-          aria-hidden="true"
-          loading="eager"
-          decoding="async"
-          fetchPriority="high"
-          className="hero-night-layer absolute inset-0 z-0 h-full w-full object-cover object-[50%_20%] sm:object-[50%_22%] select-none"
-        />
+        {/* Layer 1: Full-bleed expanded 2x Retina photographs (9:16 portrait on mobile, 16:9 landscape on desktop; day + moonlit night dissolve) */}
+        <picture className="hero-day-layer absolute inset-0 z-0 h-full w-full">
+          <source media="(max-aspect-ratio: 4/5)" srcSet="/hero-portrait-mobile.jpg" />
+          <img
+            src="/hero-portrait.jpg"
+            alt="Charles Nathaniel Togle, Software Engineer"
+            loading="eager"
+            decoding="async"
+            fetchPriority="high"
+            className="hero-media h-full w-full object-cover select-none"
+          />
+        </picture>
+        <picture className="hero-night-layer absolute inset-0 z-0 h-full w-full">
+          <source media="(max-aspect-ratio: 4/5)" srcSet="/hero-portrait-night-mobile.jpg" />
+          <img
+            src="/hero-portrait-night.jpg?v=2"
+            alt=""
+            aria-hidden="true"
+            loading="eager"
+            decoding="async"
+            fetchPriority="high"
+            className="hero-media h-full w-full object-cover select-none"
+          />
+        </picture>
 
         {/* Subtle upper sky veil so crisp white display typography reads over clouds and moonlit sky */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[48%] bg-gradient-to-b from-[#0b1f3b]/26 via-[#0b1f3b]/6 to-transparent dark:from-[#040812]/36 dark:via-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[52%] bg-gradient-to-b from-[#0b1f3b]/28 via-[#0b1f3b]/8 to-transparent dark:from-[#040812]/38 dark:via-transparent"
         />
 
         {/* Layer 2: Colossal iOS Lock Screen depth headline tucked behind Charles's portrait */}
-        <div className="pointer-events-none absolute inset-x-0 top-[max(4.25rem,14%)] z-20 flex justify-center px-2 sm:top-[max(4.5rem,17.5%)] lg:top-[max(4.5rem,17%)]">
+        <div className="hero-headline-wrap pointer-events-none absolute inset-x-0 z-20 flex justify-center px-3">
           <h1
             id="hero-heading"
             className="depth-display text-center text-white/[0.97] dark:text-[#f5f5f7]/[0.95] select-none sm:whitespace-nowrap"
@@ -54,26 +58,30 @@ export default function Hero() {
         <FlyingFish />
 
         {/* Layer 3: Pixel-exact foreground depth cutouts of Charles placed in front of headline & flying fish */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/hero-portrait-fg.webp"
-          alt=""
-          aria-hidden="true"
-          loading="eager"
-          decoding="async"
-          fetchPriority="high"
-          className="hero-day-layer pointer-events-none absolute inset-0 z-30 h-full w-full object-cover object-[50%_20%] sm:object-[50%_22%] select-none"
-        />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/hero-portrait-night-fg.webp?v=2"
-          alt=""
-          aria-hidden="true"
-          loading="eager"
-          decoding="async"
-          fetchPriority="high"
-          className="hero-night-layer pointer-events-none absolute inset-0 z-30 h-full w-full object-cover object-[50%_20%] sm:object-[50%_22%] select-none"
-        />
+        <picture className="hero-day-layer pointer-events-none absolute inset-0 z-30 h-full w-full">
+          <source media="(max-aspect-ratio: 4/5)" srcSet="/hero-portrait-mobile-fg.webp" />
+          <img
+            src="/hero-portrait-fg.webp"
+            alt=""
+            aria-hidden="true"
+            loading="eager"
+            decoding="async"
+            fetchPriority="high"
+            className="hero-media pointer-events-none h-full w-full object-cover select-none"
+          />
+        </picture>
+        <picture className="hero-night-layer pointer-events-none absolute inset-0 z-30 h-full w-full">
+          <source media="(max-aspect-ratio: 4/5)" srcSet="/hero-portrait-night-mobile-fg.webp" />
+          <img
+            src="/hero-portrait-night-fg.webp?v=2"
+            alt=""
+            aria-hidden="true"
+            loading="eager"
+            decoding="async"
+            fetchPriority="high"
+            className="hero-media pointer-events-none h-full w-full object-cover select-none"
+          />
+        </picture>
 
         {/* Layer 4: Minimal single-row bottom bar */}
         <div className="relative z-40 w-full bg-gradient-to-t from-[#08111f]/78 via-[#08111f]/35 to-transparent dark:from-[#060910]/86 dark:via-[#060910]/40 pt-14 pb-6 sm:pb-7">

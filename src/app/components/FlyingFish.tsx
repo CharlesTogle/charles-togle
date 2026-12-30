@@ -198,10 +198,13 @@ export default function FlyingFish() {
     const spawnFlyingFishSchool = (side?: "left" | "right", immediate = false) => {
       if (width < 100 || height < 100) return;
 
+      const isPortrait = width / height <= 0.8;
       const chosenSide = side ?? (Math.random() < 0.5 ? "left" : "right");
       const depthT = 0.22 + Math.random() * 0.78; // keep clearly visible in mid-to-foreground ocean
-      const baseWaterY = height * (0.55 + depthT * 0.27);
-      const baseScale = 1.05 + depthT * 1.05; // 2x bigger & unmistakably readable
+      const baseWaterY = isPortrait
+        ? height * (0.75 + depthT * 0.13)
+        : height * (0.55 + depthT * 0.27);
+      const baseScale = (1.05 + depthT * 1.05) * (isPortrait ? 0.62 : 1);
 
       const dir: 1 | -1 =
         chosenSide === "left"
@@ -221,13 +224,16 @@ export default function FlyingFish() {
 
       for (let i = 0; i < count; i++) {
         const sc = baseScale * (0.86 + Math.random() * 0.26);
+        const minWaterY = isPortrait ? height * 0.74 : height * 0.53;
+        const maxWaterY = isPortrait ? height * 0.89 : height * 0.86;
         const waterY = Math.min(
-          height * 0.86,
-          Math.max(height * 0.53, baseWaterY + (Math.random() - 0.5) * 44 * (baseScale * 0.6)),
+          maxWaterY,
+          Math.max(minWaterY, baseWaterY + (Math.random() - 0.5) * 44 * (baseScale * 0.6)),
         );
-        const x = baseX + (Math.random() - 0.5) * 85;
-        const speed = (128 + Math.random() * 55) * (0.72 + depthT * 0.48);
-        const launchVy = -(72 + Math.random() * 30) * (0.72 + depthT * 0.48);
+        const x = baseX + (Math.random() - 0.5) * (isPortrait ? 40 : 85);
+        const speedMul = isPortrait ? 0.68 : 1;
+        const speed = (128 + Math.random() * 55) * (0.72 + depthT * 0.48) * speedMul;
+        const launchVy = -(72 + Math.random() * 30) * (0.72 + depthT * 0.48) * speedMul;
 
         fishes.push({
           kind: "flying-fish",
@@ -236,8 +242,8 @@ export default function FlyingFish() {
           waterY,
           vx: dir * speed,
           vy: launchVy,
-          gravity: (128 + Math.random() * 20) * (0.72 + depthT * 0.48),
-          glideLift: (44 + Math.random() * 16) * (0.72 + depthT * 0.48),
+          gravity: (128 + Math.random() * 20) * (0.72 + depthT * 0.48) * speedMul,
+          glideLift: (44 + Math.random() * 16) * (0.72 + depthT * 0.48) * speedMul,
           scale: sc,
           dir,
           wingPhase: Math.random() * Math.PI * 2,
@@ -253,10 +259,13 @@ export default function FlyingFish() {
     const spawnDolphinPod = (side?: "left" | "right", immediate = false) => {
       if (width < 100 || height < 100) return;
 
+      const isPortrait = width / height <= 0.8;
       const chosenSide = side ?? (Math.random() < 0.5 ? "left" : "right");
       const depthT = 0.28 + Math.random() * 0.68;
-      const baseWaterY = height * (0.58 + depthT * 0.22);
-      const baseScale = 0.85 + depthT * 0.72;
+      const baseWaterY = isPortrait
+        ? height * (0.76 + depthT * 0.11)
+        : height * (0.58 + depthT * 0.22);
+      const baseScale = (0.85 + depthT * 0.72) * (isPortrait ? 0.58 : 1);
 
       const dir: 1 | -1 = chosenSide === "left" ? 1 : -1;
       const baseX =
@@ -268,17 +277,20 @@ export default function FlyingFish() {
 
       for (let i = 0; i < count; i++) {
         const sc = baseScale * (0.88 + Math.random() * 0.22);
-        const waterY = Math.min(height * 0.84, Math.max(height * 0.56, baseWaterY + (i - 0.5) * 18));
+        const minWaterY = isPortrait ? height * 0.75 : height * 0.56;
+        const maxWaterY = isPortrait ? height * 0.88 : height * 0.84;
+        const waterY = Math.min(maxWaterY, Math.max(minWaterY, baseWaterY + (i - 0.5) * 18));
         const x = baseX - dir * i * (36 * sc);
+        const speedMul = isPortrait ? 0.68 : 1;
 
         dolphins.push({
           kind: "dolphin",
           x,
           y: waterY + 6,
           waterY,
-          vx: dir * (135 + Math.random() * 35) * (0.75 + depthT * 0.35),
-          vy: -(162 + Math.random() * 32) * (0.75 + depthT * 0.35),
-          gravity: 275 * (0.75 + depthT * 0.35),
+          vx: dir * (135 + Math.random() * 35) * (0.75 + depthT * 0.35) * speedMul,
+          vy: -(162 + Math.random() * 32) * (0.75 + depthT * 0.35) * speedMul,
+          gravity: 275 * (0.75 + depthT * 0.35) * speedMul,
           scale: sc,
           dir,
           stage: "delay",
@@ -292,10 +304,13 @@ export default function FlyingFish() {
     const spawnWhaleTail = (side?: "left" | "right") => {
       if (width < 100 || height < 100 || whales.length >= 1) return;
 
+      const isPortrait = width / height <= 0.8;
       const chosenSide = side ?? (Math.random() < 0.5 ? "left" : "right");
       const depthT = 0.18 + Math.random() * 0.52;
-      const waterY = height * (0.56 + depthT * 0.18);
-      const scale = 0.82 + depthT * 0.62;
+      const waterY = isPortrait
+        ? height * (0.76 + depthT * 0.1)
+        : height * (0.56 + depthT * 0.18);
+      const scale = (0.82 + depthT * 0.62) * (isPortrait ? 0.58 : 1);
       const x =
         chosenSide === "left"
           ? width * (0.14 + Math.random() * 0.16)
@@ -629,20 +644,25 @@ export default function FlyingFish() {
     // followed by the calm ambient cadence afterward.
     const spawnOpeningSchool = () => {
       if (width < 100 || height < 100) return;
-      const baseWaterY = height * 0.7;
-      const baseX = width * 0.12;
+      const isPortrait = width / height <= 0.8;
+      const baseWaterY = height * (isPortrait ? 0.8 : 0.7);
+      const baseX = width * (isPortrait ? 0.08 : 0.12);
+      const speedMul = isPortrait ? 0.65 : 1;
       for (let i = 0; i < 4; i++) {
-        const sc = 1.55 + (i % 2) * 0.25;
-        const waterY = Math.min(height * 0.84, baseWaterY + (i - 1.5) * 22);
+        const sc = (1.55 + (i % 2) * 0.25) * (isPortrait ? 0.6 : 1);
+        const waterY = Math.min(
+          height * (isPortrait ? 0.89 : 0.84),
+          baseWaterY + (i - 1.5) * (isPortrait ? 12 : 22),
+        );
         fishes.push({
           kind: "flying-fish",
-          x: baseX + i * 28,
+          x: baseX + i * (isPortrait ? 14 : 28),
           y: waterY,
           waterY,
-          vx: 150 + i * 14,
-          vy: -(88 + (i % 2) * 18),
-          gravity: 138,
-          glideLift: 48,
+          vx: (150 + i * 14) * speedMul,
+          vy: -(88 + (i % 2) * 18) * speedMul,
+          gravity: 138 * speedMul,
+          glideLift: 48 * speedMul,
           scale: sc,
           dir: 1,
           wingPhase: i * 1.1,

@@ -90,7 +90,7 @@ export default function Nav() {
 
       <nav
         aria-label="Mobile sections"
-        className={`shell flex items-center gap-5 overflow-x-auto text-[0.84rem] font-medium transition-colors md:hidden ${
+        className={`shell flex items-center justify-between gap-2 text-[0.78rem] min-[390px]:text-[0.82rem] font-medium transition-colors md:hidden ${
           overHero
             ? "border-t border-white/15 text-white/92 drop-shadow-[0_1px_6px_rgba(8,20,44,0.35)]"
             : "border-t border-hairline text-ink-secondary"
@@ -100,7 +100,7 @@ export default function Nav() {
           <Link
             key={link.href}
             href={link.href}
-            className={`inline-flex min-h-11 shrink-0 items-center ${
+            className={`inline-flex min-h-11 shrink-0 items-center whitespace-nowrap ${
               overHero ? "hover:text-white" : "hover:text-ink"
             }`}
           >
