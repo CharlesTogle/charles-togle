@@ -55,7 +55,7 @@ export default function Nav() {
             : "border-b border-hairline bg-[var(--nav-frosted)] backdrop-blur-xl backdrop-saturate-150"
         }`}
       >
-        <div className="shell flex h-14 items-center justify-between gap-4">
+        <div className="shell hero-enter-nav flex h-14 items-center justify-between gap-4">
           <Link
             href="/"
             onClick={() => setMenuOpen(false)}

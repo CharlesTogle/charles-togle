@@ -13,7 +13,7 @@ export default function Hero() {
         className="relative flex h-svh min-h-[600px] w-full flex-col justify-end overflow-hidden bg-[#1e4068] dark:bg-[#070d18]"
       >
         {/* Layer 1: Full-bleed expanded 2x Retina photographs (9:16 portrait on mobile, 16:9 landscape on desktop; day + moonlit night dissolve) */}
-        <picture className="hero-day-layer absolute inset-0 z-0 h-full w-full">
+        <picture className="hero-day-layer hero-enter-photo absolute inset-0 z-0 block h-full w-full">
           <source media="(max-aspect-ratio: 4/5)" srcSet="/hero-portrait-mobile.jpg" />
           <img
             src="/hero-portrait.jpg"
@@ -24,7 +24,7 @@ export default function Hero() {
             className="hero-media h-full w-full object-cover select-none"
           />
         </picture>
-        <picture className="hero-night-layer absolute inset-0 z-0 h-full w-full">
+        <picture className="hero-night-layer hero-enter-photo absolute inset-0 z-0 block h-full w-full">
           <source media="(max-aspect-ratio: 4/5)" srcSet="/hero-portrait-night-mobile.jpg" />
           <img
             src="/hero-portrait-night.jpg?v=2"
@@ -47,7 +47,7 @@ export default function Hero() {
         <div className="hero-headline-wrap pointer-events-none absolute inset-x-0 z-20 flex justify-center px-3">
           <h1
             id="hero-heading"
-            className="depth-display text-center text-white/[0.97] dark:text-[#f5f5f7]/[0.95] select-none sm:whitespace-nowrap"
+            className="depth-display hero-enter-title text-center text-white/[0.97] dark:text-[#f5f5f7]/[0.95] select-none sm:whitespace-nowrap"
           >
             Software
             <br className="sm:hidden" /> Engineer
@@ -58,7 +58,7 @@ export default function Hero() {
         <FlyingFish />
 
         {/* Layer 3: Pixel-exact foreground depth cutouts of Charles placed in front of headline & flying fish */}
-        <picture className="hero-day-layer pointer-events-none absolute inset-0 z-30 h-full w-full">
+        <picture className="hero-day-layer hero-enter-photo pointer-events-none absolute inset-0 z-30 block h-full w-full">
           <source media="(max-aspect-ratio: 4/5)" srcSet="/hero-portrait-mobile-fg.webp" />
           <img
             src="/hero-portrait-fg.webp"
@@ -70,7 +70,7 @@ export default function Hero() {
             className="hero-media pointer-events-none h-full w-full object-cover select-none"
           />
         </picture>
-        <picture className="hero-night-layer pointer-events-none absolute inset-0 z-30 h-full w-full">
+        <picture className="hero-night-layer hero-enter-photo pointer-events-none absolute inset-0 z-30 block h-full w-full">
           <source media="(max-aspect-ratio: 4/5)" srcSet="/hero-portrait-night-mobile-fg.webp" />
           <img
             src="/hero-portrait-night-fg.webp?v=2"
@@ -84,7 +84,7 @@ export default function Hero() {
         </picture>
 
         {/* Layer 4: Minimal single-row bottom bar (desktop/tablet only; moved below hero on mobile) */}
-        <div className="relative z-40 hidden w-full bg-gradient-to-t from-[#08111f]/78 via-[#08111f]/35 to-transparent pt-14 pb-7 sm:block dark:from-[#060910]/86 dark:via-[#060910]/40">
+        <div className="hero-enter-bar relative z-40 hidden w-full bg-gradient-to-t from-[#08111f]/78 via-[#08111f]/35 to-transparent pt-14 pb-7 sm:block dark:from-[#060910]/86 dark:via-[#060910]/40">
           <div className="shell flex flex-row items-center justify-between gap-3">
             <p className="text-[1.05rem] text-white/90">
               <strong className="font-semibold text-white">{profileMeta.fullName}</strong>
