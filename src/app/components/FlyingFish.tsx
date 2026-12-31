@@ -202,9 +202,9 @@ export default function FlyingFish() {
       const chosenSide = side ?? (Math.random() < 0.5 ? "left" : "right");
       const depthT = 0.22 + Math.random() * 0.78; // keep clearly visible in mid-to-foreground ocean
       const baseWaterY = isPortrait
-        ? height * (0.75 + depthT * 0.13)
+        ? height * (0.65 + depthT * 0.18)
         : height * (0.55 + depthT * 0.27);
-      const baseScale = (1.05 + depthT * 1.05) * (isPortrait ? 0.62 : 1);
+      const baseScale = (1.05 + depthT * 1.05) * (isPortrait ? 0.65 : 1);
 
       const dir: 1 | -1 =
         chosenSide === "left"
@@ -224,8 +224,8 @@ export default function FlyingFish() {
 
       for (let i = 0; i < count; i++) {
         const sc = baseScale * (0.86 + Math.random() * 0.26);
-        const minWaterY = isPortrait ? height * 0.74 : height * 0.53;
-        const maxWaterY = isPortrait ? height * 0.89 : height * 0.86;
+        const minWaterY = isPortrait ? height * 0.64 : height * 0.53;
+        const maxWaterY = isPortrait ? height * 0.85 : height * 0.86;
         const waterY = Math.min(
           maxWaterY,
           Math.max(minWaterY, baseWaterY + (Math.random() - 0.5) * 44 * (baseScale * 0.6)),
@@ -263,9 +263,9 @@ export default function FlyingFish() {
       const chosenSide = side ?? (Math.random() < 0.5 ? "left" : "right");
       const depthT = 0.28 + Math.random() * 0.68;
       const baseWaterY = isPortrait
-        ? height * (0.76 + depthT * 0.11)
+        ? height * (0.66 + depthT * 0.16)
         : height * (0.58 + depthT * 0.22);
-      const baseScale = (0.85 + depthT * 0.72) * (isPortrait ? 0.58 : 1);
+      const baseScale = (0.85 + depthT * 0.72) * (isPortrait ? 0.6 : 1);
 
       const dir: 1 | -1 = chosenSide === "left" ? 1 : -1;
       const baseX =
@@ -277,8 +277,8 @@ export default function FlyingFish() {
 
       for (let i = 0; i < count; i++) {
         const sc = baseScale * (0.88 + Math.random() * 0.22);
-        const minWaterY = isPortrait ? height * 0.75 : height * 0.56;
-        const maxWaterY = isPortrait ? height * 0.88 : height * 0.84;
+        const minWaterY = isPortrait ? height * 0.65 : height * 0.56;
+        const maxWaterY = isPortrait ? height * 0.84 : height * 0.84;
         const waterY = Math.min(maxWaterY, Math.max(minWaterY, baseWaterY + (i - 0.5) * 18));
         const x = baseX - dir * i * (36 * sc);
         const speedMul = isPortrait ? 0.68 : 1;
@@ -308,9 +308,9 @@ export default function FlyingFish() {
       const chosenSide = side ?? (Math.random() < 0.5 ? "left" : "right");
       const depthT = 0.18 + Math.random() * 0.52;
       const waterY = isPortrait
-        ? height * (0.76 + depthT * 0.1)
+        ? height * (0.66 + depthT * 0.14)
         : height * (0.56 + depthT * 0.18);
-      const scale = (0.82 + depthT * 0.62) * (isPortrait ? 0.58 : 1);
+      const scale = (0.82 + depthT * 0.62) * (isPortrait ? 0.6 : 1);
       const x =
         chosenSide === "left"
           ? width * (0.14 + Math.random() * 0.16)
@@ -645,13 +645,13 @@ export default function FlyingFish() {
     const spawnOpeningSchool = () => {
       if (width < 100 || height < 100) return;
       const isPortrait = width / height <= 0.8;
-      const baseWaterY = height * (isPortrait ? 0.8 : 0.7);
+      const baseWaterY = height * (isPortrait ? 0.71 : 0.7);
       const baseX = width * (isPortrait ? 0.08 : 0.12);
       const speedMul = isPortrait ? 0.65 : 1;
       for (let i = 0; i < 4; i++) {
-        const sc = (1.55 + (i % 2) * 0.25) * (isPortrait ? 0.6 : 1);
+        const sc = (1.55 + (i % 2) * 0.25) * (isPortrait ? 0.62 : 1);
         const waterY = Math.min(
-          height * (isPortrait ? 0.89 : 0.84),
+          height * (isPortrait ? 0.86 : 0.84),
           baseWaterY + (i - 1.5) * (isPortrait ? 12 : 22),
         );
         fishes.push({

@@ -165,10 +165,12 @@ body {
 @media (max-aspect-ratio: 4/5) {
   .hero-media {
     object-position: 50% 100%;
+    transform: scale(1.38);
+    transform-origin: 50% 100%;
   }
 
   .hero-headline-wrap {
-    top: max(7.5rem, 35.5%);
+    top: max(6.75rem, 16.5%);
   }
 
   .depth-display {
