@@ -83,10 +83,10 @@ export default function Hero() {
           />
         </picture>
 
-        {/* Layer 4: Minimal single-row bottom bar */}
-        <div className="relative z-40 w-full bg-gradient-to-t from-[#08111f]/78 via-[#08111f]/35 to-transparent dark:from-[#060910]/86 dark:via-[#060910]/40 pt-14 pb-6 sm:pb-7">
-          <div className="shell flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-            <p className="text-[0.98rem] text-white/90 sm:text-[1.05rem]">
+        {/* Layer 4: Minimal single-row bottom bar (desktop/tablet only; moved below hero on mobile) */}
+        <div className="relative z-40 hidden w-full bg-gradient-to-t from-[#08111f]/78 via-[#08111f]/35 to-transparent pt-14 pb-7 sm:block dark:from-[#060910]/86 dark:via-[#060910]/40">
+          <div className="shell flex flex-row items-center justify-between gap-3">
+            <p className="text-[1.05rem] text-white/90">
               <strong className="font-semibold text-white">{profileMeta.fullName}</strong>
               <span aria-hidden="true" className="mx-2 text-white/45">·</span>
               <span>{profileMeta.currentCompany}</span>
@@ -110,6 +110,35 @@ export default function Hero() {
                 Resume (PDF)
               </a>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Mobile identity & quick actions strip directly beneath the unobstructed 100svh hero */}
+      <section
+        aria-label="Introduction and contact"
+        className="border-b border-hairline bg-ground py-6 sm:hidden"
+      >
+        <div className="shell">
+          <p className="text-[1.125rem] font-semibold tracking-[-0.02em] text-ink">
+            {profileMeta.fullName}
+          </p>
+          <p className="mt-0.5 text-[0.9rem] text-ink-secondary">
+            {profileMeta.currentTitle} at {profileMeta.currentCompany}
+            <span aria-hidden="true" className="mx-1.5 text-ink-tertiary">·</span>
+            {profileMeta.location}
+          </p>
+
+          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+            {email?.href ? (
+              <a href={email.href} className="btn-primary">
+                {email.val}
+              </a>
+            ) : null}
+
+            <a href="/RESUME_CHARLES_TOGLE.pdf" download className="quiet-link">
+              Resume (PDF)
+            </a>
           </div>
         </div>
       </section>
