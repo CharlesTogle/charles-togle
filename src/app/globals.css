@@ -282,11 +282,13 @@ html.dark .hero-night-layer {
   opacity: 1;
 }
 
-/* First-load Depth Rise entrance: photo paints immediately at opacity: 1 (zero LCP penalty),
-   bg + fg cutouts settle in sub-pixel lockstep while the headline rises from behind Charles. */
+/* First-load Depth Rise entrance gated on real image decode (html[data-hero-anim]):
+   - Photo paints immediately at opacity: 1 (zero LCP penalty) with an inline LQIP backdrop
+   - Pending state holds headline/nav/bar until active bg + fg images finish decoding
+   - Once decoded (data-hero-anim="play"), bg + fg settle in lockstep while headline rises behind Charles */
 @keyframes hero-photo-settle {
   from {
-    transform: scale(1.038);
+    transform: scale(1.065);
   }
   to {
     transform: none;
@@ -296,7 +298,7 @@ html.dark .hero-night-layer {
 @keyframes hero-title-rise {
   from {
     opacity: 0;
-    transform: translate3d(0, 34px, 0) scale(0.985);
+    transform: translate3d(0, 68px, 0) scale(0.95);
   }
   to {
     opacity: 1;
@@ -307,7 +309,7 @@ html.dark .hero-night-layer {
 @keyframes hero-bar-rise {
   from {
     opacity: 0;
-    transform: translate3d(0, 12px, 0);
+    transform: translate3d(0, 14px, 0);
   }
   to {
     opacity: 1;
@@ -318,7 +320,7 @@ html.dark .hero-night-layer {
 @keyframes hero-nav-settle {
   from {
     opacity: 0;
-    transform: translate3d(0, -8px, 0);
+    transform: translate3d(0, -10px, 0);
   }
   to {
     opacity: 1;
@@ -326,9 +328,17 @@ html.dark .hero-night-layer {
   }
 }
 
+@keyframes hero-sharp-reveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 .hero-enter-photo {
   transform-origin: 50% 62%;
-  animation: hero-photo-settle 950ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 @media (max-aspect-ratio: 4/5) {
@@ -337,16 +347,48 @@ html.dark .hero-night-layer {
   }
 }
 
-.hero-enter-title {
-  animation: hero-title-rise 820ms cubic-bezier(0.22, 1, 0.36, 1) 70ms backwards;
+html[data-hero-anim="pending"] .hero-enter-photo {
+  transform: scale(1.065);
 }
 
-.hero-enter-bar {
-  animation: hero-bar-rise 620ms cubic-bezier(0.22, 1, 0.36, 1) 260ms backwards;
+/* Keep half-downloaded WebP scanlines hidden behind the pixel-aligned LQIP until decoded */
+html[data-hero-anim="pending"] .hero-sharp {
+  opacity: 0;
 }
 
-.hero-enter-nav {
-  animation: hero-nav-settle 580ms cubic-bezier(0.22, 1, 0.36, 1) 180ms backwards;
+html[data-hero-anim="pending"] .hero-enter-title {
+  opacity: 0;
+  transform: translate3d(0, 68px, 0) scale(0.95);
+}
+
+html[data-hero-anim="pending"] .hero-enter-nav {
+  opacity: 0;
+  transform: translate3d(0, -10px, 0);
+}
+
+html[data-hero-anim="pending"] .hero-enter-bar {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+}
+
+html[data-hero-anim="play"] .hero-sharp {
+  animation: hero-sharp-reveal 420ms ease-out both;
+}
+
+html[data-hero-anim="play"] .hero-enter-photo {
+  animation: hero-photo-settle 1200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+html[data-hero-anim="play"] .hero-enter-title {
+  animation: hero-title-rise 1050ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
+}
+
+html[data-hero-anim="play"] .hero-enter-nav {
+  animation: hero-nav-settle 640ms cubic-bezier(0.16, 1, 0.3, 1) 240ms both;
+}
+
+html[data-hero-anim="play"] .hero-enter-bar {
+  animation: hero-bar-rise 680ms cubic-bezier(0.16, 1, 0.3, 1) 340ms both;
 }
 
 /* Unboxed metric band cells */

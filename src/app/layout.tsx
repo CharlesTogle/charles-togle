@@ -49,6 +49,12 @@ const themeInitScript = `(() => {
     root.classList.toggle("dark", theme === "dark");
     root.dataset.theme = theme;
     root.style.colorScheme = theme;
+    if (
+      window.location.pathname === "/" &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      root.dataset.heroAnim = "pending";
+    }
   } catch {}
 })();`;
 
