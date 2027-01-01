@@ -64,6 +64,7 @@ html {
   color: var(--ink);
   scrollbar-color: var(--scrollbar-thumb) var(--ground);
   scrollbar-width: thin;
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -282,27 +283,62 @@ html.dark .hero-night-layer {
   opacity: 1;
 }
 
-/* First-load Depth Rise entrance gated on real image decode (html[data-hero-anim]):
-   - Photo paints immediately at opacity: 1 (zero LCP penalty) with an inline LQIP backdrop
-   - Pending state holds headline/nav/bar until active bg + fg images finish decoding
-   - Once decoded (data-hero-anim="play"), bg + fg settle in lockstep while headline rises behind Charles */
-@keyframes hero-photo-settle {
+/* First-load Sea-Emergence entrance gated on real bg + fg image decode (html[data-hero-anim]):
+   Pure hardware-composited translate3d transforms ONLY (zero scale/rotate re-rasterization
+   on 2688x1512 layers) so the emergence, depth cover, and eruption rumble run locked at 60/120fps. */
+@keyframes hero-stage-rumble {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  10% {
+    transform: translate3d(-1.5px, 2px, 0);
+  }
+  20% {
+    transform: translate3d(3px, -3.5px, 0);
+  }
+  30% {
+    transform: translate3d(-4px, 5px, 0);
+  }
+  40% {
+    transform: translate3d(4.5px, -5px, 0);
+  }
+  50% {
+    transform: translate3d(-3.5px, 4px, 0);
+  }
+  60% {
+    transform: translate3d(2.5px, -3px, 0);
+  }
+  70% {
+    transform: translate3d(-1.8px, 2px, 0);
+  }
+  80% {
+    transform: translate3d(1px, -1.2px, 0);
+  }
+  90% {
+    transform: translate3d(-0.5px, 0.5px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-subject-emerge {
   from {
-    transform: scale(1.065);
+    transform: translate3d(0, 86%, 0);
   }
   to {
-    transform: none;
+    transform: translate3d(0, 0, 0);
   }
 }
 
 @keyframes hero-title-rise {
   from {
     opacity: 0;
-    transform: translate3d(0, 68px, 0) scale(0.95);
+    transform: translate3d(0, 22px, 0);
   }
   to {
     opacity: 1;
-    transform: none;
+    transform: translate3d(0, 0, 0);
   }
 }
 
@@ -313,7 +349,7 @@ html.dark .hero-night-layer {
   }
   to {
     opacity: 1;
-    transform: none;
+    transform: translate3d(0, 0, 0);
   }
 }
 
@@ -324,41 +360,27 @@ html.dark .hero-night-layer {
   }
   to {
     opacity: 1;
-    transform: none;
+    transform: translate3d(0, 0, 0);
   }
 }
 
-@keyframes hero-sharp-reveal {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+/* Lock viewport scrolling cleanly while the Sea-Emergence intro is pending or playing */
+html[data-hero-anim="pending"],
+html[data-hero-anim="play"],
+html[data-hero-anim="pending"] body,
+html[data-hero-anim="play"] body {
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
 }
 
-.hero-enter-photo {
-  transform-origin: 50% 62%;
-}
-
-@media (max-aspect-ratio: 4/5) {
-  .hero-enter-photo {
-    transform-origin: 50% 100%;
-  }
-}
-
-html[data-hero-anim="pending"] .hero-enter-photo {
-  transform: scale(1.065);
-}
-
-/* Keep half-downloaded WebP scanlines hidden behind the pixel-aligned LQIP until decoded */
-html[data-hero-anim="pending"] .hero-sharp {
-  opacity: 0;
+html[data-hero-anim="pending"] .hero-emerge-subject {
+  transform: translate3d(0, 86%, 0);
 }
 
 html[data-hero-anim="pending"] .hero-enter-title {
   opacity: 0;
-  transform: translate3d(0, 68px, 0) scale(0.95);
+  transform: translate3d(0, 22px, 0);
 }
 
 html[data-hero-anim="pending"] .hero-enter-nav {
@@ -371,24 +393,27 @@ html[data-hero-anim="pending"] .hero-enter-bar {
   transform: translate3d(0, 14px, 0);
 }
 
-html[data-hero-anim="play"] .hero-sharp {
-  animation: hero-sharp-reveal 420ms ease-out both;
-}
-
-html[data-hero-anim="play"] .hero-enter-photo {
-  animation: hero-photo-settle 1200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+html[data-hero-anim="play"] .hero-stage {
+  will-change: transform;
+  animation: hero-stage-rumble 1120ms cubic-bezier(0.25, 0.46, 0.45, 0.94) 160ms both;
 }
 
 html[data-hero-anim="play"] .hero-enter-title {
-  animation: hero-title-rise 1050ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
+  will-change: transform, opacity;
+  animation: hero-title-rise 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+html[data-hero-anim="play"] .hero-emerge-subject {
+  will-change: transform;
+  animation: hero-subject-emerge 1040ms cubic-bezier(0.16, 1, 0.3, 1) 260ms both;
 }
 
 html[data-hero-anim="play"] .hero-enter-nav {
-  animation: hero-nav-settle 640ms cubic-bezier(0.16, 1, 0.3, 1) 240ms both;
+  animation: hero-nav-settle 560ms cubic-bezier(0.16, 1, 0.3, 1) 680ms both;
 }
 
 html[data-hero-anim="play"] .hero-enter-bar {
-  animation: hero-bar-rise 680ms cubic-bezier(0.16, 1, 0.3, 1) 340ms both;
+  animation: hero-bar-rise 600ms cubic-bezier(0.16, 1, 0.3, 1) 780ms both;
 }
 
 /* Unboxed metric band cells */

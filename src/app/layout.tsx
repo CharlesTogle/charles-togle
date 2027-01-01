@@ -51,6 +51,7 @@ const themeInitScript = `(() => {
     root.style.colorScheme = theme;
     if (
       window.location.pathname === "/" &&
+      !window.location.hash &&
       !window.matchMedia("(prefers-reduced-motion: reduce)").matches
     ) {
       root.dataset.heroAnim = "pending";

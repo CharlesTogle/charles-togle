@@ -1,0 +1,5 @@
+{
+  "prompt": "Clean 900x1607 mobile 9:16 moonlit ocean and starry sky background plate compositing pixel-aligned lower ocean crop of public/hero-bg-night.webp onto public/hero-portrait-night-mobile.webp inside dilated mobile foreground alpha contour",
+  "source": "public/hero-bg-night.webp + public/hero-portrait-night-mobile.webp",
+  "createdAt": "2027-01-01T07:15:00Z"
+}

@@ -675,12 +675,14 @@ export default function FlyingFish() {
       }
     };
 
-    spawnOpeningSchool();
-
-    let nextEventTimer = 4.5;
+    // Don't start the ambient marine-life RAF loop until AFTER the Sea-Emergence intro finishes,
+    // so FlyingFish never competes for GPU/canvas bandwidth during the entrance.
+    let nextEventTimer = 5.8;
     let eventCounter = 0;
     let lastSide: "left" | "right" = "left";
     let lastTime = performance.now();
+    let startedLoop = false;
+    let isCanvasClean = true;
 
     const tick = (now: number) => {
       rafId = requestAnimationFrame(tick);
@@ -708,6 +710,22 @@ export default function FlyingFish() {
         nextEventTimer = 5.5 + Math.random() * 4.5;
       }
 
+      const hasActiveEntities =
+        rings.length > 0 ||
+        whales.length > 0 ||
+        dolphins.length > 0 ||
+        fishes.length > 0 ||
+        droplets.length > 0;
+
+      if (!hasActiveEntities) {
+        if (!isCanvasClean) {
+          ctx.clearRect(0, 0, width, height);
+          isCanvasClean = true;
+        }
+        return;
+      }
+
+      isCanvasClean = false;
       ctx.clearRect(0, 0, width, height);
 
       // 1. Expanding ocean surface rings
@@ -880,9 +898,20 @@ export default function FlyingFish() {
       }
     };
 
-    rafId = requestAnimationFrame(tick);
+    const startAmbient = () => {
+      if (startedLoop) return;
+      startedLoop = true;
+      lastTime = performance.now();
+      spawnOpeningSchool();
+      rafId = requestAnimationFrame(tick);
+    };
+
+    const animState = document.documentElement.dataset.heroAnim;
+    const startDelay = animState === "pending" || animState === "play" ? 2450 : 150;
+    const openingTimer = window.setTimeout(startAmbient, startDelay);
 
     return () => {
+      window.clearTimeout(openingTimer);
       cancelAnimationFrame(rafId);
       themeObserver.disconnect();
       ro.disconnect();

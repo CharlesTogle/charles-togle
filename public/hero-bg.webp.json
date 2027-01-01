@@ -1,0 +1,5 @@
+{
+  "prompt": "Clean 2688x1512 daytime ocean and sky background plate derived from public/hero-portrait.jpg with foreground subject seamlessly removed via Nano Banana inpainting masked strictly inside dilated hero-portrait-fg.webp alpha contour",
+  "source": "public/hero-portrait.jpg",
+  "createdAt": "2027-01-01T07:15:00Z"
+}
