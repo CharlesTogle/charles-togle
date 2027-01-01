@@ -58,7 +58,7 @@ export const headlineMetrics: ImpactMetric[] = [
   {
     id: "search-cost",
     value: "~90%",
-    baseline: "~$3K/mo → ~90% lower",
+    baseline: "TwelveLabs → Qwen",
     label: "Video-search cost cut",
     detail: "86.5% vs 87.0% top-5 on 1,786 videos.",
     roleId: "role-parallel-distribution",
@@ -268,8 +268,8 @@ export const experiences: ExperienceEntry[] = [
     },
     bullets: [
       {
-        text: "Cut video-search cost by ~90% (~$3K/month baseline) while matching accuracy (86.5% vs 87.0% top-5 on 1,786 blind-test videos) by leading the replacement of TwelveLabs Marengo with a Qwen-based search on Tinker and AWS.",
-        highlights: ["~90%", "~$3K/month", "86.5% vs 87.0% top-5", "1,786 blind-test videos"],
+        text: "Cut video-search cost by ~90% while matching accuracy (86.5% vs 87.0% top-5 on 1,786 blind-test videos) by leading the replacement of TwelveLabs Marengo with a Qwen-based search on Tinker and AWS.",
+        highlights: ["~90%", "86.5% vs 87.0% top-5", "1,786 blind-test videos"],
       },
       {
         text: "Reduced production Node.js server crashes and reclaimed 44% of the heap by using heap snapshots to trace and fix two memory leaks across 685 orphaned event readers.",

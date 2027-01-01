@@ -16,7 +16,7 @@ Primary visitors are technical hiring managers, engineering leaders, and prospec
 
 ## Positioning
 
-A production-focused full-stack and systems engineer whose portfolio leads with verified, quantified engineering outcomes rather than decorative spectacle — spanning AI/search cost optimization (`~$3K/mo` to `~90%` lower cost at `86.5%` vs `87.0%` top-5 accuracy across `1,786` blind-test videos), production Node.js debugging (`44%` of heap traced to `685` orphaned readers), `460K+`-record CRM migration, `5 FTEs` automated, and event check-in reduced from `5–10 min` to `~5s`.
+A production-focused full-stack and systems engineer whose portfolio leads with verified, quantified engineering outcomes rather than decorative spectacle — spanning AI/search cost optimization (`~90%` lower cost at `86.5%` vs `87.0%` top-5 accuracy across `1,786` blind-test videos), production Node.js debugging (`44%` of heap traced to `685` orphaned readers), `460K+`-record CRM migration, `5 FTEs` automated, and event check-in reduced from `5–10 min` to `~5s`.
 
 ## Operating Context
 
@@ -41,7 +41,7 @@ A production-focused full-stack and systems engineer whose portfolio leads with 
 ## Evidence on Hand
 
 - Current role (confirmed by user screenshot): **Software Engineer, Parallel Distribution** (Nov 2026 – Present, Makati City, Philippines):
-  - Cut video-search cost by `~90%` (`~$3K/month` baseline) while matching accuracy (`86.5%` vs `87.0%` top-5) on `1,786` blind-test videos by leading replacement of TwelveLabs Marengo with a Qwen-based search on Tinker and AWS.
+  - Cut video-search cost by `~90%` while matching accuracy (`86.5%` vs `87.0%` top-5) on `1,786` blind-test videos by leading replacement of TwelveLabs Marengo with a Qwen-based search on Tinker and AWS.
   - Reduced production Node.js server crashes and reclaimed `44%` of the heap by using heap snapshots to trace and fix two memory leaks across `685` orphaned event readers.
   - Set up AI agent workstations on-site for an international client, resolving Tailscale and VPN conflicts for same-day access, and trained their team on agent skills and model selection.
 - Canonical experience, projects, awards, education, and skills in `src/app/data/portfolio.ts`, `src/app/data/about.ts`, and `src/app/data/skills.ts` (matching `public/RESUME_CHARLES_TOGLE.pdf`):
